@@ -16,3 +16,14 @@
 .attachment-entry { margin-top: 12px; }
 .attachment-entry small { display: block; margin-top: 4px; }
 .attachment-library { display: flex; gap: 10px; align-items: center; color: #17613a; font-weight: 700; text-decoration: none; }
+
+.attachment-identity{display:grid;gap:14px;padding:clamp(18px,3vw,26px);border:1px solid #dce8df;border-radius:18px;background:linear-gradient(125deg,#f2f8f3,#fff)}
+.attachment-identity-label{color:#39734d;font-size:10px;font-weight:850;letter-spacing:1.2px}
+.attachment-identity h2{margin:5px 0;color:#173a26;font-size:20px}
+.attachment-identity p{margin:4px 0;color:#627368;font-size:13px}
+.attachment-identity dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+.attachment-identity dl>div{min-width:0;padding:13px;border:1px solid #dce8df;border-radius:12px;background:#fff}
+.attachment-identity dt{margin-bottom:6px;color:#718075;font-size:11px;font-weight:700}
+.attachment-identity dd{margin:0;color:#203d2a;font-size:15px;font-weight:800;overflow-wrap:anywhere}
+.attachment-identity .attachment-identity-note{padding:10px 12px;border:1px solid #f0dfb1;border-radius:10px;background:#fff9e8;color:#795f20;font-size:12px}
+@media(max-width:560px){.attachment-identity dl{grid-template-columns:1fr}}
