@@ -20,6 +20,29 @@ export default function StudentAttachment({ user }: { user: User }) {
   const [report, setReport] = useState<Report>(blank)
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
+  const [studentIdentity, setStudentIdentity] = useState<{ fullName: string; registrationNumber: string }>({ fullName: user.displayName ?? '', registrationNumber: '' })
+  const [identityLoading, setIdentityLoading] = useState(true)
+  useEffect(() => {
+    if (!supabase) { setIdentityLoading(false); setMessage('Student records are temporarily unavailable.'); return }
+    let active = true
+    void Promise.all([
+      supabase.from('profiles').select('display_name,registration_number').eq('id', user.uid).maybeSingle(),
+      supabase.from('student_profiles').select('full_name,registration_number').eq('user_id', user.uid).maybeSingle(),
+    ]).then(([profileResult, studentResult]) => {
+      if (!active) return
+      const profile = profileResult.data
+      const student = studentResult.data
+      setStudentIdentity({
+        fullName: student?.full_name || profile?.display_name || user.displayName || '',
+        registrationNumber: student?.registration_number || profile?.registration_number || '',
+      })
+      if (profileResult.error && studentResult.error) setMessage('We could not load your student identity. Please refresh or contact support.')
+    }).catch(() => {
+      if (active) setMessage('We could not load your student identity. Please refresh the page.')
+    }).finally(() => { if (active) setIdentityLoading(false) })
+    return () => { active = false }
+  }, [user])
+
   useEffect(() => {
     if (!supabase) return
     let active = true
@@ -65,6 +88,14 @@ export default function StudentAttachment({ user }: { user: User }) {
   }
 
   return <div className="attachment-space">
+    <section className="attachment-identity" aria-label="Your student details">
+      <div><span className="attachment-identity-label">ATTACHMENT PROFILE</span><h2>Your student details</h2><p>These details are loaded from your Chuka Comrades account.</p></div>
+      {identityLoading ? <p role="status">Loading your student details…</p> : <dl>
+        <div><dt>Full name</dt><dd>{studentIdentity.fullName || 'Name not available'}</dd></div>
+        <div><dt>Registration number</dt><dd>{studentIdentity.registrationNumber || 'Not found in your student profile'}</dd></div>
+      </dl>}
+      {!identityLoading && (!studentIdentity.fullName || !studentIdentity.registrationNumber) && <p className="attachment-identity-note">Your attachment workspace is ready, but one or more student details are missing from your account profile. Update your student profile so the correct details can appear here automatically.</p>}
+    </section>
     <nav className="attachment-nav" aria-label="Student dashboard sections">
       {([['attachment-openings', 'Attachment openings'], ['attachment-logbook', 'Weekly logbook'], ['attachment-report', 'Attachment report']] as const).map(([id, label]) =>
         <button type="button" key={id} onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })}>{label}</button>)}
