@@ -30,7 +30,7 @@ export default function ChukaCity() {
       <span className="city-free"><i /> FREE TO PLAY</span>
     </header>
 
-    <section className="city-hero">
+    <section className="city-hero" style={{ backgroundImage: `url("${BASE}chuka-city.jpeg")` }}>
       <div className="city-hero-shade" />
       <div className="city-hero-content">
         <div className="city-eyebrow"><Sparkles size={14} /> THE CHUKA CITY EXPERIENCE</div>
