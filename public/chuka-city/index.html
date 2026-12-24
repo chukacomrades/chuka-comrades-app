@@ -19,7 +19,27 @@
 #go:active{transform:translateY(0) scale(.98)}
 @media(max-width:520px){#start{padding:10px}#start>div{padding:17px 14px;border-radius:16px}#start h1{font-size:clamp(30px,9vw,43px)}#chars{margin:10px auto 12px}.card{min-height:100px}.help{font-size:10px!important}#go{min-height:49px;margin-top:12px}}
 @media(max-height:650px){#start{align-items:flex-start;padding-top:8px;padding-bottom:8px}#start>div{padding-top:12px;padding-bottom:12px}#start h1{font-size:clamp(27px,6vh,42px);margin-bottom:7px}#start>div>p:not(.help){margin:6px auto;font-size:12px}#chars{margin:7px auto}.card{min-height:82px;padding:5px}#start .help{margin-top:7px;line-height:1.45}#go{min-height:42px;margin-top:8px;padding:8px 30px}}
-</style></head><body>
+</style>
+<style>
+.city-start-logo{display:block;width:clamp(76px,11vh,118px);height:clamp(76px,11vh,118px);object-fit:contain;margin:0 auto 10px;filter:drop-shadow(0 10px 24px #0009)}
+.city-start-kicker{color:#3ddc97;font-size:clamp(9px,1.2vw,12px);font-weight:900;letter-spacing:.24em;margin-bottom:10px}
+#start>div{width:min(94vw,760px)!important;padding:clamp(20px,4vh,42px) clamp(18px,5vw,58px)!important;border:1px solid #ffc53d66!important;border-radius:26px!important;background:linear-gradient(145deg,rgba(23,32,39,.96),rgba(9,15,22,.97))!important;box-shadow:0 30px 100px #000b,0 0 50px #ffc53d16!important;text-align:center}
+#start h1{margin:4px 0 14px!important;font-size:clamp(36px,6.6vw,72px)!important;line-height:1!important;letter-spacing:-.035em!important}
+#start h1 em{font-style:normal;color:#f5f1e7}
+.city-start-lead{max-width:560px!important;margin:0 auto 24px!important;color:#d5dedb!important}
+.city-name-label{display:block!important;margin:0 0 8px!important;color:#ffc53d!important;font-size:11px!important;font-weight:900!important;letter-spacing:.15em!important}
+#name{display:block!important;width:min(100%,380px)!important;min-height:52px!important;margin:0 auto 18px!important;padding:12px 16px!important;border:1px solid #ffffff55!important;border-radius:12px!important;background:#f6f1e4!important;color:#14161f!important;text-align:center!important;font-size:18px!important}
+.city-start-features{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 auto 18px}
+.city-start-features span{padding:7px 11px;border:1px solid #3ddc9755;border-radius:999px;background:#3ddc9712;color:#8af0bf;font-size:9px;font-weight:900;letter-spacing:.12em}
+#start .help{margin:0 auto!important;color:#c5d0d0!important;font-size:clamp(10px,1.1vw,13px)!important;line-height:1.8!important}
+#go{display:flex!important;align-items:center;justify-content:center;gap:14px;min-width:210px!important;min-height:58px!important;margin:22px auto 0!important;padding:0 28px!important;border:0!important;border-radius:12px!important;background:linear-gradient(135deg,#54e5a9,#22bd7e)!important;color:#09251b!important;font-size:17px!important;font-weight:1000!important;letter-spacing:.08em!important;box-shadow:0 12px 32px #3ddc9740!important}
+#go span{font-size:24px}
+#chars{display:none!important}
+@media(max-width:600px){#start{padding:12px!important}#start>div{width:100%!important;padding:18px 14px!important;border-radius:19px!important}.city-start-logo{width:72px;height:72px;margin-bottom:7px}.city-start-lead{font-size:13px!important;margin-bottom:17px!important}#name{min-height:48px!important}.city-start-features{gap:5px;margin-bottom:12px}.city-start-features span{font-size:8px;padding:6px 8px}#start .help{font-size:10px!important;line-height:1.6!important}#go{min-height:52px!important;margin-top:15px!important}}
+@media(max-height:540px) and (orientation:landscape){#start{align-items:center!important;overflow-y:auto!important}#start>div{width:min(92vw,850px)!important;padding:10px 22px!important}.city-start-logo{width:48px;height:48px;margin-bottom:2px}.city-start-kicker{margin-bottom:3px}.city-start-lead{margin-bottom:8px!important;font-size:12px!important}#name{min-height:38px!important;margin-bottom:8px!important}.city-start-features{margin-bottom:7px}#start .help{font-size:9px!important}#go{min-height:42px!important;margin-top:8px!important}}
+@media(orientation:portrait) and (max-width:900px){#wrap:has(canvas#c)::after{content:'For the best game view, turn your phone sideways';position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;padding:8px 13px;border-radius:999px;background:#101820dd;color:#fff;font:700 11px 'Space Grotesk',sans-serif;pointer-events:none;white-space:nowrap}}
+</style>
+</head><body>
 <title>Chuka City 001</title>
 <meta name="claude:search" content="Chuka City 001 is a 3D open-city driving game in the style of GTA. Walk the streets, borrow cars, run delivery jobs for cash and escape the police. Works with keyboard or touch controls.">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -173,12 +193,15 @@ html,body{width:100%!important;height:100%!important;min-width:100%!important;mi
 <div id="quick"><button>Where is my package?</button><button>Tell me about yourself</button><button>Any advice?</button></div>
 <form id="form"><input id="say" maxlength="200" autocomplete="off" placeholder="Say something" aria-label="Message"><button>Send</button></form></div>
 <div id="start"><div>
-<h1>CHUKA CITY<br>001</h1>
-<p>Play as one character. Collect packages and complete delivery missions around Chuka City. Progress saves on this device.</p>
-<div id="chars"></div>
-<label for="name">Name</label> <input id="name" maxlength="14" autocomplete="off">
-<p class="help"><b>Keyboard:</b> WASD to move, E to get in or out or buy, F to talk or enter, H to hoot, Space to brake.<br><b>Touch:</b> stick up and down to move, left and right to turn.</p>
-<button id="go">START</button>
+<img class="city-start-logo" src="../chukalogo-512.png" alt="Chuka Comrades logo">
+<div class="city-start-kicker">CHUKA COMRADES PRESENTS</div>
+<h1>CHUKA CITY <em>001</em></h1>
+<p class="city-start-lead">Your city. Your story. Take the wheel, explore Chuka and earn your place on the streets.</p>
+<label class="city-name-label" for="name">ENTER YOUR PLAYER NAME</label>
+<input id="name" maxlength="14" autocomplete="nickname" placeholder="Type your name" required>
+<div class="city-start-features"><span>OPEN CITY</span><span>MISSIONS</span><span>DRIVE & EXPLORE</span></div>
+<p class="help"><b>Keyboard:</b> WASD to move · E to use · F to talk or enter · H to hoot · Space to brake.<br><b>Phone:</b> Use the on-screen controls. Turn your phone sideways for landscape play.</p>
+<button id="go">START GAME <span aria-hidden="true">→</span></button>
 </div></div>
 </div>
 <script src="./three.min.js"></script>
@@ -669,13 +692,13 @@ function ui(){const a=action();$('act').hidden=!a;if(a)$('act').textContent=a[0]
  if(ac){const on=playing&&P.car&&!inside&&!chat&&!mute;engG.gain.value=on?.035:0;if(P.car)eng.frequency.value=48+Math.abs(P.car.v)*.28}}
 // ---------- characters: each keeps a name, money, health and place ----------
 const CHARS=[
- {name:'Mwenda',col:'#ffc53d',skin:'#8d5a3b',leg:'#26304a',woman:false,style:'cap'},
+ {name:'Player',col:'#ffc53d',skin:'#8d5a3b',leg:'#26304a',woman:false,style:'cap'},
  {name:'Kendi',col:'#d9466f',skin:'#a56f4a',leg:'#3b3b40',woman:true,style:'braids'},
  {name:'Kimathi',col:'#2f7dd1',skin:'#6f4429',leg:'#6b5b45',woman:false,style:'short',beard:true,specs:true},
  {name:'Makena',col:'#2fa66a',skin:'#5a3520',leg:'#1f2a22',woman:true,style:'afro'}];
 CHARS.splice(1);
-let saves=CHARS.map(c=>({name:c.name,cash:500,best:0,hp:100,x:null,y:null})),slot=0;
-try{const d=JSON.parse(localStorage.getItem('cc001_solo'));if(d){slot=d.slot|0;saves=saves.map((s,i)=>({...s,...d.saves[i]}))}}catch(e){}
+let saves=CHARS.map(c=>({name:'',cash:500,best:0,hp:100,x:null,y:null})),slot=0;
+try{const d=JSON.parse(localStorage.getItem('cc001_solo'));if(d){slot=0;saves=saves.map((s,i)=>({...s,...(d.saves?.[i]||{})}));if(saves[0].name==='Mwenda')saves[0].name=''}}catch(e){}
 function keep(){const s=saves[slot],m=me();Object.assign(s,{cash,best,hp:P.hp,x:P.boat?30:m.x,y:P.boat?JZ:m.y})}
 function store(){try{localStorage.setItem('cc001_solo',JSON.stringify({slot,saves}))}catch(e){}}
 function portrait(c){const h='#1a120d',e=(x,y,rx,ry,f)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}"/>`;
@@ -687,12 +710,16 @@ function portrait(c){const h='#1a120d',e=(x,y,rx,ry,f)=>`<ellipse cx="${x}" cy="
  o+=`<path d="M30 31l-3 8h6" stroke="#0005" stroke-width="1.5" fill="none"/>`+e(30,45,6,2.2,c.woman?'#9c3b45':'#4a2320');
  if(c.specs)o+=`<path d="M17 26h12v9H17zM31 26h12v9H31zM29 29h2" stroke="#101014" stroke-width="1.6" fill="none"/>`;
  return `<svg width="60" height="72" viewBox="0 0 60 72" aria-hidden="true">${o}</svg>`}
-function cards(){const box=$('chars');box.textContent='';CHARS.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className=i==slot?'card on':'card';b.setAttribute('aria-pressed',i==slot);
- const face=document.createElement('span');face.innerHTML=portrait(c);
- const n=document.createElement('b');n.textContent=saves[i].name;const m=document.createElement('small');m.textContent='KSh '+saves[i].cash;
- b.append(face,n,m);b.onclick=()=>{slot=i;cards()};box.appendChild(b)});$('name').value=saves[slot].name}
-$('name').oninput=()=>{saves[slot].name=$('name').value.slice(0,14)||CHARS[slot].name;document.querySelectorAll('.card b')[slot].textContent=saves[slot].name};
-function play(){const s=saves[slot];reset();for(const k in rooms)delete rooms[k];
+function cards(){$('name').value=saves[slot].name||''}
+$('name').oninput=()=>{saves[slot].name=$('name').value.slice(0,14)};
+async function enterImmersiveMode(){
+ const root=document.documentElement;
+ try{if(!document.fullscreenElement&&root.requestFullscreen)await root.requestFullscreen()}catch(e){}
+ try{if(screen.orientation?.lock)await screen.orientation.lock('landscape')}catch(e){}
+}
+async function play(){const s=saves[slot];const playerName=$('name').value.trim().slice(0,14);
+ if(!playerName){$('name').focus();$('name').setCustomValidity('Please enter your name to start.');$('name').reportValidity();return}
+ $('name').setCustomValidity('');s.name=playerName;await enterImmersiveMode();reset();for(const k in rooms)delete rooms[k];
  cash=s.cash;best=s.best;P.hp=s.hp>0?s.hp:100;
  if(s.x!=null){P.x=s.x;P.y=s.y;collide(P,9);const c=cars[cars.length-1];c.x=P.x+30;c.y=P.y-40;collide(c,17)}
  for(const k in keys)keys[k]=0;stick=null;$('start').hidden=true;playing=true;store();say('Karibu '+s.name)}
