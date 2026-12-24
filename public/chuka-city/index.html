@@ -228,8 +228,8 @@ const node=i=>i*S+RW/2;
 const blocks=[],roofs=['#9d624c','#637b82','#77756b','#a78b66','#647c68','#a09a88','#955d4c'];
 const realRandom=Math.random;let seed=20261223;Math.random=()=>(seed=seed*16807%2147483647)/2147483647;
 for(let i=0;i<N;i++){blocks[i]=[];for(let j=0;j<N;j++){
- const x=i*S+RW+26,y=j*S+RW+26,s=S-RW-52,park=(i*3+j*5)%11==0,b={park,solid:[],trees:[]};
- if(park){for(let k=0;k<9;k++)b.trees.push({x:x+rnd(20,s-20),y:y+rnd(20,s-20),r:rnd(14,24)})}
+ const x=i*S+RW+26,y=j*S+RW+26,s=S-RW-52,park=(i*3+j*5)%11==0||(i===3&&j===3),b={park,solid:[],trees:[]};
+ if(park){for(let k=0;k<(i===3&&j===3?0:9);k++)b.trees.push({x:x+rnd(20,s-20),y:y+rnd(20,s-20),r:rnd(14,24)})}
  else{const xs=Math.random()<.5?2:1,ys=Math.random()<.5?2:1;
   for(let a=0;a<xs;a++)for(let c=0;c<ys;c++)b.solid.push({x:x+a*s/xs+(a?6:0),y:y+c*s/ys+(c?6:0),w:s/xs-(xs>1?6:0),h:s/ys-(ys>1?6:0),c:pick(roofs),u:Math.random()})}
  blocks[i][j]=b}}
@@ -492,6 +492,48 @@ for(let i=0;i<N;i++)for(let j=0;j<N;j++){const b=blocks[i][j],x=i*S+RW,y=j*S+RW,
  scene.add(merge(G))}
 if(cablePoints.length){const wire=new THREE.BufferGeometry();wire.setAttribute('position',new THREE.Float32BufferAttribute(cablePoints,3));
  scene.add(new THREE.LineSegments(wire,new THREE.LineBasicMaterial({color:'#51483d'})))}
+// CHUKA CAMPUS DISTRICT: a dedicated university plaza replacing the central green block.
+{
+ const b=blocks[3][3],x=3*S+RW,z=3*S+RW,g=new THREE.Group();
+ const concreteWalk=mat('#c8c4b7'),darkGlass=mat('#263f50',90),campusWall=mat('#d9d5c8'),campusTrim=mat('#315b4b'),roofMat=mat('#59656a');
+ const floor=(w,d,px,pz,m)=>part(g,cube,m,w,1.2,d,px,.9,pz);
+ floor(270,270,x+155,z+155,grass);
+ floor(238,34,x+155,z+150,concreteWalk);floor(34,238,x+155,z+150,concreteWalk);
+ const building=(name,bx,bz,bw,bd,bh)=>{
+  part(g,cube,campusWall,bw,bh,bd,bx,bh/2+2,bz);
+  part(g,cube,roofMat,bw+8,5,bd+8,bx,bh+4,bz);
+  part(g,cube,campusTrim,bw+2,5,5,bx,10,bz+bd/2+2);
+  for(let wx=bx-bw*.34;wx<=bx+bw*.34;wx+=bw*.22)
+   part(g,cube,darkGlass,Math.max(8,bw*.12),bh*.43,2,wx,bh*.56,bz+bd/2+1.2);
+  const board=new THREE.Mesh(new THREE.PlaneGeometry(Math.min(62,bw*.7),12),new THREE.MeshBasicMaterial({map:canvasTex(512,96,t=>{
+   t.fillStyle='#174c38';t.fillRect(0,0,512,96);t.fillStyle='#fff';t.font='bold 42px sans-serif';t.textAlign='center';t.textBaseline='middle';t.fillText(name,256,49,480)
+  }),side:THREE.DoubleSide}));
+  board.position.set(bx,Math.min(34,bh*.55),bz+bd/2+4);g.add(board);
+  b.solid.push({x:bx-bw/2,y:bz-bd/2,w:bw,h:bd,tall:bh+10});
+ };
+ building('LECTURE HALL',x+77,z+67,104,68,48);
+ building('CAMPUS LIBRARY',x+224,z+67,92,68,42);
+ building('STUDENT CENTRE',x+78,z+205,92,60,34);
+ // Courtyard fountain, seating and landscaped corners.
+ part(g,cylinderGeo(),'#718b91',20,3,20,x+222,3,z+188);
+ part(g,tube,'#b7c8c8',5,15,5,x+222,11,z+188);
+ part(g,ball,'#65b9d4',5,5,5,x+222,20,z+188);
+ for(const [bx,bz] of [[x+165,z+42],[x+165,z+255],[x+36,z+145],[x+274,z+145]]){
+  part(g,cube,'#765b43',34,3,9,bx,5,bz);part(g,cube,'#b9a17b',30,2,7,bx,8,bz);
+ }
+ for(const [tx,tz] of [[x+24,z+25],[x+286,z+25],[x+24,z+286],[x+286,z+286]]){
+  part(g,tube,'#76543b',4,30,4,tx,15,tz);part(g,ball,'#3f8145',16,18,16,tx,39,tz);
+ }
+ // Main gate and illuminated campus sign at the southern approach.
+ for(const gx of [x+105,x+205]){part(g,cube,campusTrim,7,42,7,gx,22,z+282);part(g,cube,'#d5c9a7',10,4,10,gx,44,z+282)}
+ part(g,cube,campusTrim,108,6,7,x+155,43,z+282);
+ const gateSign=new THREE.Mesh(new THREE.PlaneGeometry(92,17),new THREE.MeshBasicMaterial({map:canvasTex(512,96,t=>{
+  t.fillStyle='#174c38';t.fillRect(0,0,512,96);t.strokeStyle='#e8d6a6';t.lineWidth=6;t.strokeRect(5,5,502,86);t.fillStyle='#fff';t.font='bold 46px sans-serif';t.textAlign='center';t.textBaseline='middle';t.fillText('CHUKA CAMPUS',256,49)
+ }),side:THREE.DoubleSide}));
+ gateSign.position.set(x+155,48,z+278);g.add(gateSign);
+ scene.add(merge(g));
+}
+function cylinderGeo(){return new THREE.CylinderGeometry(1,1,1,20)}
 // welcome board beside the start
 {const m=new THREE.Mesh(new THREE.PlaneGeometry(130,33),new THREE.MeshBasicMaterial({side:THREE.DoubleSide,map:canvasTex(512,128,t=>{t.fillStyle='#14603c';t.fillRect(0,0,512,128);t.strokeStyle='#fff';t.lineWidth=6;t.strokeRect(8,8,496,112);t.fillStyle='#fff';t.font='bold 52px sans-serif';t.textAlign='center';t.textBaseline='middle';t.fillText('CHUKA CITY 001',256,66,470)})}));
  m.position.set(node(3),105,node(3)-230);scene.add(m);for(const dx of[-72,72])part(scene,tube,'#55514e',3,105,3,node(3)+dx,52,node(3)-230)}
