@@ -6,6 +6,7 @@ import {
 import { auth, firebaseReady, firebaseAuthErrorMessage, googleProvider, missingFirebaseConfig } from '../lib/firebase'
 import { markSignedOut } from '../lib/session'
 import Avatar from '../components/Avatar'
+import StudentProfileEditor from '../components/StudentProfileEditor'
 import GoogleSignInButton from '../components/GoogleSignInButton'
 import MyClassCard from '../components/MyClassCard'
 import type { StudentClassProfile } from '../lib/profile'
@@ -18,6 +19,7 @@ export default function Landing({ user }: { user: User | null }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [authOpen, setAuthOpen] = useState(false)
+  const [profileEditorOpen, setProfileEditorOpen] = useState(false)
   const [accountRole, setAccountRole] = useState<'Student' | 'Landlord' | 'Lecturer' | 'Accommodation officer'>('Student')
   const [authMode, setAuthMode] = useState<'signin' | 'signup'>('signin')
   const [email, setEmail] = useState('')
@@ -109,7 +111,7 @@ export default function Landing({ user }: { user: User | null }) {
         </nav>
         {user ? (
           <div className="lp-user-menu">
-            <Avatar src={user.photoURL} name={user.displayName} email={user.email} size={38} />
+            <button className="lp-profile-avatar-trigger" type="button" onClick={() => setProfileEditorOpen(true)} aria-label="Edit your profile" title="Edit your profile"><Avatar src={user.photoURL} name={user.displayName} email={user.email} size={38} /></button>
             <button className="lp-btn lp-btn-soft" onClick={handleSignOut} disabled={busy}>Sign out</button>
           </div>
         ) : (
@@ -144,6 +146,7 @@ export default function Landing({ user }: { user: User | null }) {
         <span>© {new Date().getFullYear()} Chuka Comrades · Made for student life.</span>
         {!installed && <button className="lp-install-link" onClick={() => canInstall ? void install() : alert('Open your browser menu and choose “Install app” or “Add to Home Screen”.')}><Download size={15} /> Install app</button>}
       </footer>
+      {profileEditorOpen && user && <StudentProfileEditor user={user} onClose={() => setProfileEditorOpen(false)} />}
       {authOpen && <div className="auth-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setAuthOpen(false) }}>
         <section className="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title">
           <button className="auth-close" type="button" onClick={() => setAuthOpen(false)} aria-label="Close sign-in">×</button>
