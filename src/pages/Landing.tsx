@@ -1,9 +1,9 @@
 import { useCallback, useState, type FormEvent } from 'react'
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, signOut, type User } from 'firebase/auth'
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect, signOut, type User } from 'firebase/auth'
 import {
   ChevronDown, Download, Eye, EyeOff, UserRound,
 } from 'lucide-react'
-import { auth, googleProvider } from '../lib/firebase'
+import { auth, firebaseReady, firebaseAuthErrorMessage, googleProvider, missingFirebaseConfig } from '../lib/firebase'
 import { markSignedOut } from '../lib/session'
 import Avatar from '../components/Avatar'
 import GoogleSignInButton from '../components/GoogleSignInButton'
@@ -33,8 +33,8 @@ export default function Landing({ user }: { user: User | null }) {
   const { installed, canInstall, install } = useInstall()
 
   async function handleSignIn() {
-    if (!auth) {
-      setError('Sign-in is not configured yet. Add the Firebase values to .env.local and restart the app.')
+    if (!auth || !firebaseReady) {
+      setError(`Google sign-in is not configured. Missing Firebase settings: ${missingFirebaseConfig.join(', ') || 'Firebase initialization'}. Add these as GitHub Actions repository secrets and redeploy.`)
       return
     }
     setBusy(true)
@@ -45,8 +45,18 @@ export default function Landing({ user }: { user: User | null }) {
       setPassword('')
       setConfirmPassword('')
       window.location.hash = accountRole === 'Landlord' ? '#/hostel/landlord' : '#home'
-    } catch {
-      setError('Sign-in did not complete. Please try again.')
+    } catch (cause) {
+      const code = (cause as { code?: string }).code
+      if (code === 'auth/popup-blocked') {
+        try {
+          await signInWithRedirect(auth, googleProvider)
+          return
+        } catch (redirectCause) {
+          setError(firebaseAuthErrorMessage(redirectCause))
+        }
+      } else {
+        setError(firebaseAuthErrorMessage(cause))
+      }
     } finally {
       setBusy(false)
     }
