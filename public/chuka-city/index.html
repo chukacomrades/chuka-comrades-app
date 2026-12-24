@@ -132,6 +132,28 @@ button{font:700 16px 'Space Grotesk',sans-serif;cursor:pointer;touch-action:none
  #start .help{font-size:11px;margin-top:8px}
  #go{min-height:48px;margin-top:10px;padding:10px 38px}
 }
+
+/* Force the game and its start screen to occupy the entire browser viewport */
+html,body{width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important}
+#wrap{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-width:100vw!important;min-height:100vh!important;min-height:100dvh!important;overflow:hidden!important}
+#c{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important}
+#start{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:100%!important;max-height:none!important;box-sizing:border-box!important;margin:0!important;padding:clamp(16px,3vh,36px) clamp(14px,3vw,42px)!important;border:0!important;border-radius:0!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:auto!important;background:rgba(8,12,19,.48)!important}
+#start>div{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;height:100%!important;min-height:100%!important;max-height:none!important;margin:0!important;padding:clamp(18px,4vh,48px) clamp(16px,5vw,72px)!important;border:0!important;border-radius:0!important;background:linear-gradient(135deg,rgba(13,19,28,.62),rgba(13,19,28,.38))!important;box-shadow:none!important;backdrop-filter:blur(3px)!important}
+#start h1{font-size:clamp(48px,8vw,104px)!important;line-height:.98!important;margin:0 0 clamp(12px,2vh,24px)!important}
+#start>div>p:not(.help){max-width:850px!important;font-size:clamp(15px,1.8vw,22px)!important;line-height:1.55!important}
+#chars{width:min(92vw,760px)!important;max-width:760px!important;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))!important;gap:clamp(12px,2vw,24px)!important}
+.card{min-height:clamp(130px,20vh,220px)!important}
+#start .help{max-width:900px!important;font-size:clamp(12px,1.35vw,17px)!important}
+#go{min-width:210px!important;min-height:66px!important;font-size:clamp(21px,2.4vw,30px)!important}
+@media(max-width:600px){
+ #start{padding:10px!important}
+ #start>div{padding:18px 12px!important}
+ #start h1{font-size:clamp(42px,12vw,68px)!important}
+ #chars{width:min(94vw,440px)!important;grid-template-columns:1fr!important}
+ .card{min-height:105px!important}
+ #start .help{font-size:11px!important}
+ #go{min-height:56px!important}
+}
 </style>
 <div id="wrap">
 <canvas id="c"></canvas>
