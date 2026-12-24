@@ -246,22 +246,7 @@ function ManagerPortal({ user }: { user: User | null }) {
     <main className="hs-main hs-new">
       {!landlordOnly && <section className="hs-hero" style={{ '--hostel-bg': `url(${import.meta.env.BASE_URL}hostel-bg.jpeg)` } as React.CSSProperties}><span className="hs-kicker">CHUKA COMRADES · OFF-CAMPUS ACCOMMODATION</span><h1>Find a place to feel at home.</h1><p>Browse approved rooms, keep your hostel details together, and get support during your stay.</p></section>}
       {user && loading ? <section className="student-loading-panel" role="status" aria-label="Loading Hostel"><span /><span /><span /></section> : !user ? <section className="hs-new-panel"><h2>Sign in to continue</h2><p>Sign in with your Chuka Comrades account to find a room or view your current room.</p><GoogleSignInButton onClick={() => { if (auth) void signInWithPopup(auth, googleProvider).catch(() => setError('Sign-in could not be completed. Please try again.')) }} label="Continue with Chuka Comrades" /></section> : <>
-        {landlordOnly && !profile && <section className="hs-new-panel">
-          {role === 'student' ? <><h2>Set up Hostel access</h2><p>Use your saved student details and select the semester plan.</p>
-          {!academic?.fullName || !academic.registrationNumber || !academic.course ? <p>Complete your student profile on <a href="#/my-class">Class home</a> first.</p> :
-          <form className="hs-new-form" onSubmit={(e) => void submitStudent(e)}>
-            <p><strong>{academic.fullName}</strong> · {academic.registrationNumber}</p>
-            <input type="hidden" name="fullName" value={academic.fullName} />
-            <input type="hidden" name="registrationNumber" value={academic.registrationNumber} />
-            <input type="hidden" name="faculty" value={academic.faculty} />
-            <input type="hidden" name="course" value={academic.course} />
-            <input type="hidden" name="year" value={academic.year} />
-            <input type="hidden" name="semester" value={academic.semester} />
-            <label>Phone number<input name="phone" type="tel" autoComplete="tel" required placeholder="0712 345 678" /></label>
-            <label>WhatsApp number<input name="whatsapp" type="tel" required placeholder="0712 345 678" /></label>
-            <label className="hs-new-consent"><input type="checkbox" required /> I accept the Hostel plan of KSh 500 per semester.</label>
-            <button className="hs-btn hs-btn-green" disabled={busy}>{busy ? 'Saving…' : 'Save semester plan'}</button>
-          </form>}</> : <><h2>Apply as a landlord</h2><p>Submit your details for accommodation manager verification. Listing tools unlock after approval.</p><form className="hs-new-form" onSubmit={(e) => void submitLandlord(e)}><label>Full name<input name="fullName" defaultValue={user.displayName ?? ''} required /></label><label>Phone number<input name="phone" type="tel" required /></label><label>WhatsApp number<input name="whatsapp" type="tel" required /></label>{fileField('selfie','Selfie')}{fileField('idFront','National ID front')}{fileField('idBack','National ID back')}{fileField('ownership','Proof of ownership')}<button className="hs-btn hs-btn-green" disabled={busy}>{busy ? 'Submitting…' : 'Submit for manager review'}</button></form><p className="hs-new-note"><ShieldCheck size={15} /> Documents are stored in your private verification folder.</p></>}</section>}
+        {landlordOnly && !profile && <section className="hs-new-panel"><h2>Apply as a landlord</h2><p>Submit your details for accommodation manager verification. Listing tools unlock after approval.</p><form className="hs-new-form" onSubmit={(e) => void submitLandlord(e)}><label>Full name<input name="fullName" defaultValue={user.displayName ?? ''} required /></label><label>Phone number<input name="phone" type="tel" required /></label><label>WhatsApp number<input name="whatsapp" type="tel" required /></label>{fileField('selfie','Selfie')}{fileField('idFront','National ID front')}{fileField('idBack','National ID back')}{fileField('ownership','Proof of ownership')}<button className="hs-btn hs-btn-green" disabled={busy}>{busy ? 'Submitting…' : 'Submit for manager review'}</button></form><p className="hs-new-note"><ShieldCheck size={15} /> Documents are stored in your private verification folder.</p></section>}
         {profile && role === 'student' && <><section className="hs-new-panel hs-student-details">
           {user.photoURL ? <img className="hs-student-avatar" src={user.photoURL} alt="Student profile" /> : <span className="hs-student-avatar" aria-label="Student profile image">{String(profile.full_name ?? user.displayName ?? 'S').charAt(0).toUpperCase()}</span>}
         </section>
