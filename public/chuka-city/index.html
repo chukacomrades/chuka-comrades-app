@@ -261,9 +261,13 @@ function say(t){$('msg').textContent=t;$('msg').style.opacity=1;msgT=2.2}
 function spot(){let s,t=0;do{const i=Math.random()*(N+1)|0,j=Math.random()*N|0,a=node(i)+pick([-52,52]),b=node(j)+S/2+rnd(-90,90);s=Math.random()<.5?{x:a,y:b}:{x:b,y:a}}while(t++<30&&P&&dist(s,me())<900);return s}
 function newJob(){job={...spot(),drop:false,t:0}}
 function makePed(){const s=spot();return{...s,a:pick([0,1,2,3])*Math.PI/2,down:0,col:pick(paints),flee:0}}
-function reset(){inside=null;lastCar=null;P={x:node(3)+52,y:node(3)+130,a:-Math.PI/2,hp:100,car:null};wanted=0;bust=0;
+function reset(){inside=null;lastCar=null;
+ // Start outside the south entrance of the central Chuka campus gate, facing into campus.
+ const gateX=3*S+RW+155,gateZ=3*S+RW+282;
+ P={x:gateX,y:gateZ+48,a:-Math.PI/2,hp:100,car:null};wanted=0;bust=0;
  cars=[];for(let i=0;i<34;i++)cars.push(makeCar(false));
- cars.push({x:node(3)+30,y:node(3)+85,a:-Math.PI/2,v:0,hp:100,col:'#ff5964',ai:false});
+ // A starter car waits on the approach road outside the gate.
+ cars.push({x:gateX+38,y:gateZ+112,a:-Math.PI/2,v:0,hp:100,col:'#ff5964',ai:false});
  peds=[];for(let i=0;i<60;i++)peds.push(makePed());newJob()}
 function crime(n){wanted=Math.min(5,wanted+n);calm=0}
 function use(){if(!playing)return;if(P.ride)return getOut();
@@ -776,7 +780,7 @@ async function play(){const s=saves[slot];const playerName=$('name').value.trim(
  if(!playerName){$('name').focus();$('name').setCustomValidity('Please enter your name to start.');$('name').reportValidity();return}
  $('name').setCustomValidity('');s.name=playerName;if(chukaAccount){try{localStorage.setItem('cc001_nickname_'+chukaAccount.uid,playerName)}catch(e){}}await enterImmersiveMode();reset();for(const k in rooms)delete rooms[k];
  cash=s.cash;best=s.best;P.hp=s.hp>0?s.hp:100;
- if(s.x!=null){P.x=s.x;P.y=s.y;collide(P,9);const c=cars[cars.length-1];c.x=P.x+30;c.y=P.y-40;collide(c,17)}
+ // Always begin at the main gate; saved cash and progress remain intact.
  for(const k in keys)keys[k]=0;stick=null;$('start').hidden=true;playing=true;store();say('Karibu '+s.name)}
 $('switch').onclick=()=>{if(wanted>=1)return say('Lose the police first');if(job.drop)return say('Finish your delivery first');
  keep();store();closeChat();playing=false;cards();$('start').hidden=false;$('switch').blur()};
