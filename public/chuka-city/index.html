@@ -262,9 +262,10 @@ function spot(){let s,t=0;do{const i=Math.random()*(N+1)|0,j=Math.random()*N|0,a
 function newJob(){job={...spot(),drop:false,t:0}}
 function makePed(){const s=spot();return{...s,a:pick([0,1,2,3])*Math.PI/2,down:0,col:pick(paints),flee:0}}
 function reset(){inside=null;lastCar=null;
- // Start outside the south entrance of the central Chuka campus gate, facing into campus.
+ // Spawn the player on the approach road, directly in front of Chuka Campus Main Gate,
+ // centred between the gate pillars and facing forward through the entrance.
  const gateX=3*S+RW+155,gateZ=3*S+RW+282;
- P={x:gateX,y:gateZ+48,a:-Math.PI/2,hp:100,car:null};wanted=0;bust=0;
+ P={x:gateX,y:gateZ+42,a:-Math.PI/2,hp:100,car:null};wanted=0;bust=0;
  cars=[];for(let i=0;i<34;i++)cars.push(makeCar(false));
  // A starter car waits on the approach road outside the gate.
  cars.push({x:gateX+38,y:gateZ+112,a:-Math.PI/2,v:0,hp:100,col:'#ff5964',ai:false});
@@ -781,7 +782,7 @@ async function play(){const s=saves[slot];const playerName=$('name').value.trim(
  $('name').setCustomValidity('');s.name=playerName;if(chukaAccount){try{localStorage.setItem('cc001_nickname_'+chukaAccount.uid,playerName)}catch(e){}}await enterImmersiveMode();reset();for(const k in rooms)delete rooms[k];
  cash=s.cash;best=s.best;P.hp=s.hp>0?s.hp:100;
  // Always begin at the main gate; saved cash and progress remain intact.
- for(const k in keys)keys[k]=0;stick=null;$('start').hidden=true;playing=true;store();say('Karibu '+s.name)}
+ for(const k in keys)keys[k]=0;stick=null;$('start').hidden=true;playing=true;store();say('Karibu '+s.name+' — Chuka Campus Main Gate')}
 $('switch').onclick=()=>{if(wanted>=1)return say('Lose the police first');if(job.drop)return say('Finish your delivery first');
  keep();store();closeChat();playing=false;cards();$('start').hidden=false;$('switch').blur()};
 setInterval(()=>{if(playing){keep();store()}},2000);
