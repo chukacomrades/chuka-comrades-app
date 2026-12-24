@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { onAuthStateChanged, signInWithPopup, type User } from 'firebase/auth'
-import { auth, firebaseReady, googleProvider } from './lib/firebase'
+import { auth, firebaseReady, firebaseAuthErrorMessage, googleProvider } from './lib/firebase'
 import { syncProfile } from './lib/profile'
 import { markSignedIn, markSignedOut, wasSignedIn } from './lib/session'
 import SessionNotice from './components/SessionNotice'
@@ -94,7 +94,13 @@ export default function App() {
   }, [hash, inCpl, inHostel, inMedia, inEf, inOz, inCy, inSoko, inLabs, inMyClass, inChat, inGigs, inSkills, inJourney])
 
   const signIn = useCallback(() => {
-    if (auth) void signInWithPopup(auth, googleProvider).catch(() => {})
+    if (!auth || !firebaseReady) {
+      window.alert('Google sign-in is not configured. Check the Firebase settings in GitHub Actions repository secrets, then redeploy.')
+      return
+    }
+    void signInWithPopup(auth, googleProvider).catch((error: unknown) => {
+      window.alert(firebaseAuthErrorMessage(error))
+    })
   }, [])
   const leaveSoko = useCallback(() => { window.location.hash = '#services' }, [])
   const done = useCallback(() => setShowPreloader(false), [])
