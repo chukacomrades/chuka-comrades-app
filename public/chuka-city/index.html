@@ -529,13 +529,75 @@ if(cablePoints.length){const wire=new THREE.BufferGeometry();wire.setAttribute('
  for(const [tx,tz] of [[x+24,z+25],[x+286,z+25],[x+24,z+286],[x+286,z+286]]){
   part(g,tube,'#76543b',4,30,4,tx,15,tz);part(g,ball,'#3f8145',16,18,16,tx,39,tz);
  }
- // Main gate and illuminated campus sign at the southern approach.
- for(const gx of [x+105,x+205]){part(g,cube,campusTrim,7,42,7,gx,22,z+282);part(g,cube,'#d5c9a7',10,4,10,gx,44,z+282)}
- part(g,cube,campusTrim,108,6,7,x+155,43,z+282);
- const gateSign=new THREE.Mesh(new THREE.PlaneGeometry(92,17),new THREE.MeshBasicMaterial({map:canvasTex(512,96,t=>{
-  t.fillStyle='#174c38';t.fillRect(0,0,512,96);t.strokeStyle='#e8d6a6';t.lineWidth=6;t.strokeRect(5,5,502,86);t.fillStyle='#fff';t.font='bold 46px sans-serif';t.textAlign='center';t.textBaseline='middle';t.fillText('CHUKA CAMPUS',256,49)
+ // Recreated Chuka University Gate A from published entrance photographs:
+ // cream peaked arch, red-brown masonry piers, turquoise steel gates and central security booth.
+ const gateZ=z+282,gateCX=x+155;
+ const brick=mat('#8b4938'),brickDark=mat('#67372e'),cream=mat('#e8d5ad'),creamLight=mat('#f4e7ca');
+ const gateBlue=mat('#168d91'),gateBlueDark=mat('#086b73'),boothGlass=mat('#9bbbc0',65);
+ // Tall brick-faced supports and pale stone caps.
+ for(const gx of [x+80,x+230]){
+  part(g,cube,brick,15,52,15,gx,26,gateZ);
+  part(g,cube,brickDark,17,5,17,gx,51,gateZ);
+  part(g,cube,creamLight,19,4,19,gx,55,gateZ);
+  part(g,cube,brick,11,17,11,gx,64,gateZ);
+ }
+ // Broad cream gateway with a shallow peaked roof silhouette.
+ const archShape=new THREE.Shape();
+ archShape.moveTo(-83,0);archShape.lineTo(83,0);archShape.lineTo(83,43);
+ archShape.lineTo(69,43);archShape.lineTo(69,55);archShape.lineTo(0,70);
+ archShape.lineTo(-69,55);archShape.lineTo(-69,43);archShape.lineTo(-83,43);archShape.closePath();
+ const archGeo=new THREE.ExtrudeGeometry(archShape,{depth:13,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:1.2,bevelThickness:1});
+ const arch=new THREE.Mesh(archGeo,cream);arch.position.set(gateCX,54,gateZ-6);arch.castShadow=arch.receiveShadow=true;g.add(arch);
+ // Dark reddish roof edge and pale trim trace the peaked outline.
+ const roofLine=new THREE.Shape();roofLine.moveTo(-86,0);roofLine.lineTo(0,19);roofLine.lineTo(86,0);roofLine.lineTo(82,5);roofLine.lineTo(0,24);roofLine.lineTo(-82,5);roofLine.closePath();
+ const roofEdge=new THREE.Mesh(new THREE.ShapeGeometry(roofLine),brickDark);roofEdge.position.set(gateCX,108,gateZ-7);g.add(roofEdge);
+ part(g,cube,creamLight,166,3,5,gateCX,55,gateZ-7);
+ // University name and crest on the face of the arch.
+ const archBoard=new THREE.Mesh(new THREE.PlaneGeometry(128,25),new THREE.MeshBasicMaterial({map:canvasTex(768,160,t=>{
+  t.clearRect(0,0,768,160);t.fillStyle='#e8d5ad';t.fillRect(0,0,768,160);
+  t.fillStyle='#27352e';t.font='bold 54px Georgia,serif';t.textAlign='center';t.textBaseline='middle';t.fillText('CHUKA UNIVERSITY',410,66);
+  t.fillStyle='#72512b';t.font='italic 21px Georgia,serif';t.fillText('SAPIENTIA DIVITIA EST',410,126);
+  // A small heraldic shield approximation beside the university name.
+  t.fillStyle='#b78b32';t.beginPath();t.moveTo(74,23);t.lineTo(126,23);t.lineTo(121,103);t.lineTo(100,132);t.lineTo(79,103);t.closePath();t.fill();
+  t.fillStyle='#315b43';t.beginPath();t.moveTo(81,30);t.lineTo(119,30);t.lineTo(115,99);t.lineTo(100,120);t.lineTo(85,99);t.closePath();t.fill();
+  t.fillStyle='#f0d27a';t.font='bold 35px Georgia,serif';t.fillText('✦',100,76);
  }),side:THREE.DoubleSide}));
- gateSign.position.set(x+155,48,z+278);g.add(gateSign);
+ archBoard.position.set(gateCX,105,gateZ+7);g.add(archBoard);
+ // Turquoise sliding steel gate leaves, with thick rails and closely spaced bars.
+ for(const [left,right] of [[x+89,x+137],[x+173,x+221]]){
+  const mid=(left+right)/2,width=right-left;
+  part(g,cube,gateBlueDark,width,4,3,mid,5,gateZ+1);
+  part(g,cube,gateBlue,width,4,3,mid,36,gateZ+1);
+  part(g,cube,gateBlueDark,3,34,3,left,20,gateZ+1);
+  part(g,cube,gateBlueDark,3,34,3,right,20,gateZ+1);
+  for(let bx=left+5;bx<right-1;bx+=6)part(g,cube,gateBlue,2,27,2,bx,20,gateZ+1);
+  // Small spear tips along the upper rail.
+  for(let bx=left+5;bx<right-1;bx+=6)part(g,cone,gateBlueDark,2.5,5,2.5,bx,41,gateZ+1);
+ }
+ // White central security booth set just inside the gates.
+ const boothX=gateCX,boothZ=gateZ+15;
+ part(g,cube,'#f1eee5',29,27,23,boothX,14,boothZ);
+ part(g,cube,'#d4d0c7',31,3,25,boothX,29,boothZ);
+ part(g,cube,'#f7f5ed',33,3,27,boothX,31,boothZ);
+ for(const side of [-1,1]){
+  part(g,cube,boothGlass,2,14,13,boothX+side*14,18,boothZ-2);
+  part(g,cube,'#ffffff',2,16,15,boothX+side*15,18,boothZ-2);
+ }
+ part(g,cube,boothGlass,15,13,2,boothX,18,boothZ-11);
+ part(g,cube,'#ffffff',17,15,2,boothX,18,boothZ-12);
+ const cip=new THREE.Mesh(new THREE.PlaneGeometry(24,5),new THREE.MeshBasicMaterial({map:canvasTex(384,80,t=>{
+  t.fillStyle='#fff';t.fillRect(0,0,384,80);t.fillStyle='#23352d';t.font='bold 29px sans-serif';t.textAlign='center';t.textBaseline='middle';t.fillText('CIPU',192,41)
+ }),side:THREE.DoubleSide}));
+ cip.position.set(boothX,34,boothZ-12.1);g.add(cip);
+ // Entry/exit labels and a paved approach with painted kerb details.
+ const sign=(label,sx)=>{
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(18,7),new THREE.MeshBasicMaterial({map:canvasTex(256,96,t=>{
+   t.fillStyle='#f2ead5';t.fillRect(0,0,256,96);t.fillStyle='#26352d';t.font='bold 42px sans-serif';t.textAlign='center';t.textBaseline='middle';t.fillText(label,128,49)
+  }),side:THREE.DoubleSide}));
+  p.position.set(sx,17,gateZ+4);g.add(p);
+ };
+ sign('ENTRY',x+56);sign('EXIT',x+254);
+ for(let k=0;k<8;k++)part(g,cube,k%2?'#f0d9a4':'#292b29',12,2,5,x+54+k*29,1,gateZ+35);
  scene.add(merge(g));
 }
 function cylinderGeo(){return new THREE.CylinderGeometry(1,1,1,20)}
