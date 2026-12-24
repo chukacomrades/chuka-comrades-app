@@ -1,4 +1,25 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}
+/* Chuka City 001 single-screen start page */
+#start{z-index:5;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;align-items:center;justify-content:center;padding:clamp(14px,3vh,30px) 16px;background:linear-gradient(135deg,rgba(8,13,20,.88),rgba(13,17,25,.72)),radial-gradient(ellipse at 50% 42%,rgba(255,197,61,.12),transparent 58%)}
+#start>div{box-sizing:border-box;width:min(100%,500px);max-height:100%;padding:clamp(18px,3.4vh,30px) clamp(16px,3vw,28px);border:1px solid rgba(255,197,61,.34);border-radius:20px;background:linear-gradient(155deg,rgba(24,30,40,.91),rgba(12,17,25,.94));box-shadow:0 24px 80px #0009,inset 0 1px 0 #ffffff18;backdrop-filter:blur(12px)}
+#start h1{font:clamp(32px,7vw,58px)/.98 'Bungee',sans-serif;letter-spacing:.01em;color:var(--gold);text-shadow:0 4px 0 #8c571b,0 12px 30px #0009;margin:0 0 13px}
+#start>div>p:not(.help){max-width:420px;color:#f0eee8;font-size:clamp(13px,2vw,15px);font-weight:700;line-height:1.6;margin:10px auto 15px}
+#chars{width:min(100%,420px);gap:10px;margin:14px auto 16px}
+.card{min-height:116px;justify-content:center;gap:5px;border-radius:13px;background:linear-gradient(145deg,#ffffff20,#ffffff0b);border-color:#ffffff22;transition:transform .18s,border-color .18s,background .18s}
+.card.on{border:2px solid var(--gold);background:linear-gradient(145deg,#ffc53d35,#ffc53d12);box-shadow:0 0 25px #ffc53d20}
+.card:active{transform:scale(.98)}
+.card b{font-size:13px;color:#fff}
+.card small{font-size:12px;font-weight:700;color:var(--go)}
+#start label{display:inline-block;margin:5px 8px 5px 0;color:#f5f1e4;font-size:14px;font-weight:700}
+#name{box-sizing:border-box;width:min(190px,55vw);min-height:42px;padding:9px 12px;border:1px solid #ffffff28;border-radius:10px;background:#f6f1e4;color:#14161f;font-size:16px;font-weight:700;outline:none}
+#name:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffc53d35}
+#start .help{max-width:420px;margin:14px auto 0;color:#d4d8dc;font-size:clamp(10px,1.7vw,12px);line-height:1.7}
+#go{display:inline-flex;align-items:center;justify-content:center;min-width:148px;min-height:54px;margin-top:17px;padding:13px 36px;border:1px solid #ffffff22;border-radius:11px;background:linear-gradient(180deg,#48e3a8,#2acb8b);color:#09251b;font:20px 'Bungee',sans-serif;letter-spacing:.04em;box-shadow:0 10px 28px #3ddc9740;transition:transform .18s,filter .18s}
+#go:hover{transform:translateY(-2px);filter:brightness(1.06)}
+#go:active{transform:translateY(0) scale(.98)}
+@media(max-width:520px){#start{padding:10px}#start>div{padding:17px 14px;border-radius:16px}#start h1{font-size:clamp(30px,9vw,43px)}#chars{margin:10px auto 12px}.card{min-height:100px}.help{font-size:10px!important}#go{min-height:49px;margin-top:12px}}
+@media(max-height:650px){#start{align-items:flex-start;padding-top:8px;padding-bottom:8px}#start>div{padding-top:12px;padding-bottom:12px}#start h1{font-size:clamp(27px,6vh,42px);margin-bottom:7px}#start>div>p:not(.help){margin:6px auto;font-size:12px}#chars{margin:7px auto}.card{min-height:82px;padding:5px}#start .help{margin-top:7px;line-height:1.45}#go{min-height:42px;margin-top:8px;padding:8px 30px}}
+</style></head><body>
 <title>Chuka City 001</title>
 <meta name="claude:search" content="Chuka City 001 is a 3D open-city driving game in the style of GTA. Walk the streets, borrow cars, run delivery jobs for cash and escape the police. Works with keyboard or touch controls.">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
