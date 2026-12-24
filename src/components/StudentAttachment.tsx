@@ -153,7 +153,7 @@ export default function StudentAttachment({ user }: { user: User }) {
       </>}
     </section>
     <nav className="attachment-nav" aria-label="Student dashboard sections">
-      {([['attachment-openings', 'Attachment openings'], ['attachment-logbook', 'Weekly logbook'], ['attachment-report', 'Attachment report']] as const).map(([id, label]) =>
+      {([['attachment-openings', 'Attachment openings'], ['attachment-location', 'County preferences'], ['attachment-logbook', 'Weekly logbook'], ['attachment-report', 'Attachment report']] as const).map(([id, label]) =>
         <button type="button" key={id} onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })}>{label}</button>)}
     </nav>
     {message && <p className="attachment-message" role="status">{message}</p>}
