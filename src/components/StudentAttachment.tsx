@@ -55,7 +55,9 @@ export default function StudentAttachment({ user }: { user: User }) {
         if (!active) return
         if (data) setPreferences({ home_county: data.home_county || '', preferred_counties: data.preferred_counties || [] })
         if (error) setMessage('County preferences are not available yet. Please complete the database setup.')
-      }).finally(() => { if (active) setPreferencesLoading(false) })
+      }).then(() => { if (active) setPreferencesLoading(false) }, () => {
+        if (active) { setMessage('Could not load county preferences. Please refresh the page.'); setPreferencesLoading(false) }
+      })
     return () => { active = false }
   }, [user])
 
