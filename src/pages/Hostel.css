@@ -387,3 +387,11 @@
 .hs-officer-stats article { display: grid; gap: 6px; padding: 16px; background: #fff; border: 1px solid #dce8df; border-radius: 14px; }
 .hs-officer-stats span { color: #52665b; font-size: 13px; font-weight: 650; }
 .hs-officer-stats strong { color: #245839; font-size: 26px; }
+
+/* Student navigation menu */
+.hs-student-menu-wrap{position:relative;z-index:30;display:flex;justify-content:flex-end;margin:0 0 14px}
+.hs-student-menu-toggle{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 15px;border:1px solid #dce7de;border-radius:12px;background:#fff;color:#1d6844;font:800 13px 'DM Sans',sans-serif;box-shadow:0 5px 16px #173b2910;cursor:pointer}
+.hs-student-menu-toggle small{margin-left:4px;padding-left:10px;border-left:1px solid #e3ebe4;color:#65766a;font-size:11px;font-weight:650}
+.hs-student-menu{position:absolute;top:calc(100% + 8px);right:0;display:grid;gap:4px;width:min(230px,calc(100vw - 40px));padding:7px;border:1px solid #dce7de;border-radius:14px;background:#fff;box-shadow:0 16px 38px #102b1c26}
+.hs-student-menu button{width:100%;min-height:43px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:#334b3b;text-align:left;font:750 13px 'DM Sans',sans-serif;cursor:pointer}
+.hs-student-menu button:hover,.hs-student-menu button.selected{background:#edf6ef;color:#17613d}
