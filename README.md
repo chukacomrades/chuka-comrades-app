@@ -19,3 +19,8 @@ Only browser-safe Firebase configuration and the Supabase anon key belong in `.e
 - `src/lib/supabase.ts` initializes the Supabase client with Firebase ID tokens.
 
 The remaining app sections are present as source reference and can be rebuilt in later stages.
+# GitHub Pages build
+
+Run `npm ci` followed by `npm run build:github` to generate the static site in `dist/` for the `chuka-comrades-app` repository path. Chuka City is included in the output.
+
+The Vite environment variables must be available during the build. Frontend values are embedded in the generated JavaScript.
