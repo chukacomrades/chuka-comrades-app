@@ -1,0 +1,1090 @@
+/* Hostel landlord workspace styles recovered and scoped to its component classes. */
+button,a,select,input{font:inherit}
+button{cursor:pointer}
+.button{border:0;border-radius:9px;padding:12px 18px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:15px;transition:transform .18s,background .18s}
+.button:hover{transform:translateY(-2px)}
+.button-quiet{background:transparent;color:var(--ink);padding:11px 14px}
+.button-dark{background:var(--ink);color:white}
+.button-dark:hover{background:#24483c}
+.button-green{background:var(--green);color:white}
+.button-green:hover{background:var(--green-dark)}
+.button-large{padding:16px 21px;font-size:13px}
+.eyebrow{font-size:10px;line-height:1.4;letter-spacing:1.55px;font-weight:700;color:var(--green);display:block}
+.eyebrow-dot{display:inline-block;width:7px;height:7px;background:#e29262;border-radius:50%;margin-right:7px;vertical-align:1px}
+.hero h1 em,.section-heading h2 em,.areas-head h2 em,.landlord-copy h2 em,.closing-cta h2 em{font-family:var(--serif);font-weight:400;color:var(--green);letter-spacing:-2px}
+.search-button{white-space:nowrap;padding:14px 17px}
+.section-heading h2,.areas-head h2,.landlord-copy h2{font-family:var(--display);font-size:clamp(34px,4vw,48px);line-height:1.13;letter-spacing:-2.4px;font-weight:600;margin:13px 0 0}
+.link-button{border:0;background:transparent;padding:0}
+.landlord-section{max-width:1080px;margin:0 auto 105px;padding:26px 7%;display:grid;grid-template-columns:.9fr 1fr;align-items:center;gap:60px}
+.landlord-illustration{min-height:290px;position:relative;display:grid;place-items:center}
+.landlord-circle{width:260px;height:260px;border-radius:50%;background:#e5eee3;position:relative;display:grid;place-items:center}
+.landlord-circle:after{content:"";position:absolute;width:200px;height:90px;bottom:0;background:#d0e0cf;border-radius:100% 100% 0 0}
+.landlord-star{position:absolute;top:15px;right:18%;font-size:24px;color:#d78b62}
+.landlord-copy h2{margin-bottom:14px}
+.landlord-copy p{max-width:405px;color:#768279;font-size:13px;line-height:1.8;margin:0 0 22px}
+.closing-cta .eyebrow{color:#c7ded1}
+.button-light{background:#fffefa;color:var(--ink)}
+.footer-links a,.footer-links button{font-size:10px;color:#69766e;background:none;border:0;padding:0}
+.auth-dialog>.eyebrow{font-size:9px}
+.google-button{width:100%;background:white;border:1px solid #dce2db;border-radius:8px;padding:12px;font-size:12px;font-weight:600;color:#34453b;display:flex;align-items:center;justify-content:center;gap:10px}
+.dialog-foot button{border:0;background:none;padding:0;color:var(--green);font-size:10px;font-weight:700}
+@media(max-width:950px){
+.search-button{justify-self:start}
+}
+@media(max-width:700px){
+.search-button{grid-column:1/-1;width:100%;justify-content:space-between}
+.section-heading h2,.areas-head h2,.landlord-copy h2{font-size:38px}
+.landlord-section{margin:0 0 65px;padding:0 23px;grid-template-columns:1fr;gap:6px}
+.landlord-illustration{min-height:255px}
+.landlord-circle{width:225px;height:225px;transform:scale(.88)}
+.landlord-copy{padding-bottom:5px}
+.landlord-copy p{font-size:12px}
+.closing-cta .button{margin-top:22px}
+}
+@media(max-width:380px){
+.button-large{padding:14px 15px}
+.search-intro,.search-button{grid-column:auto}
+}
+.hero .button-dark{background:#fffefa;color:#18372f}
+.hero .button-dark:hover{background:#e6f0e8}
+.auth-dialog .gsi-button{width:100%;height:46px;border-radius:10px;gap:11px;font-family:var(--sans);font-size:12px;font-weight:600}
+.auth-dialog .gsi-button svg{flex:none}
+.form-error{border:1px solid #f0ceca;background:#fff4f2;border-radius:8px;padding:10px;color:#9b4035;font-size:10px;line-height:1.5}
+.price-filter input::-webkit-inner-spin-button,.price-filter input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.search-strip .search-button{justify-self:end;align-self:center}
+.landlord-logo-orbit{width:260px;height:260px;border-radius:50%;background:#e5eee3;display:grid;place-items:center;position:relative}
+.landlord-logo-orbit:after{content:"";position:absolute;width:200px;height:82px;bottom:0;background:#d0e0cf;border-radius:100% 100% 0 0}
+.landlord-logo-orbit img{position:relative;z-index:1;width:min(64%,190px);height:auto;object-fit:contain;filter:drop-shadow(0 9px 16px #2943341c)}
+@media(max-width:950px){
+.search-strip .search-button{justify-self:stretch}
+}
+@media(max-width:700px){
+.landlord-logo-orbit{width:225px;height:225px}
+.landlord-logo-orbit:after{width:175px;height:75px}
+}
+@media(max-width:380px){
+.search-strip .search-button{grid-column:auto}
+}
+.landlord-fee-terms{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid #eadcc8;border-radius:10px;background:#fff8ed;margin:10px 0 13px}
+.landlord-fee-terms>span{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:#f3e4ce;color:#855b35;font-size:11px;font-weight:800}
+.landlord-fee-terms p{margin:0;display:grid;gap:4px}
+.landlord-fee-terms strong{font-size:11px;color:#493b2d}
+.landlord-fee-terms small{font-size:9px;line-height:1.5;color:#786a5a}
+.staff-page{min-height:100vh;background:#f5f6f2;color:var(--ink)}
+.staff-header{min-height:82px;padding:14px max(24px,calc((100vw - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px;background:#fffefa;border-bottom:1px solid #e4e9e1}
+.staff-account{display:flex;align-items:center;gap:18px}
+.staff-account>span{display:grid;gap:4px;text-align:right}
+.staff-account small{font-size:9px;color:#879289}
+.staff-account strong{font-size:11px}
+.staff-content{max-width:1080px;margin:auto;padding:60px 28px 90px}
+.staff-content h1{font-family:var(--display);font-size:clamp(36px,5vw,54px);letter-spacing:-2.6px;margin:12px 0}
+.staff-lead{max-width:640px;color:#718077;font-size:13px;line-height:1.7;margin:0 0 30px}
+.staff-queue-summary{display:flex;align-items:center;gap:14px;padding:15px 18px;margin:25px 0;background:#fffefa;border:1px solid #e4e9e1;border-radius:11px}
+.staff-queue-summary>span:nth-child(2){flex:1;display:grid;gap:4px}
+.staff-queue-summary strong{font-size:12px}
+.staff-queue-summary small{font-size:10px;color:#849087}
+.staff-empty{padding:40px 20px;text-align:center;border:1px dashed #cfd9ce;border-radius:12px;color:#738078;font-size:12px}
+.staff-empty strong{font-size:14px;color:#36493f}
+.staff-empty p{margin:8px 0 0}
+.staff-success{padding:10px 12px;border:1px solid #cde4d0;background:#edf7ee;border-radius:8px;color:#2f6846;font-size:11px}
+.landlord-correction-note{display:grid;gap:5px;padding:12px;border:1px solid #efd1c9;border-radius:9px;background:#fff5f1;font-size:10px;color:#874b3e}
+.landlord-correction-note small{color:#9b7369}
+.landlord-status-card{text-align:center;max-width:500px;padding:32px}
+.landlord-status-banner{display:flex;align-items:center;justify-content:center;gap:9px;padding:12px;margin:18px 0;background:#fff4de;color:#936c31;border-radius:9px;font-size:11px}
+.landlord-status-banner.approved{background:#e9f4e9;color:#347251}
+.landlord-verification-toast{position:fixed;z-index:40;bottom:18px;right:18px;display:flex;align-items:center;gap:14px;max-width:440px;padding:13px 15px;background:#fffefa;border:1px solid #efd1c9;border-radius:9px;box-shadow:0 8px 28px #192b2620;color:#874b3e;font-size:11px}
+.landlord-verification-toast button{border:0;background:none;font-size:20px;color:#8d7168}
+@media(max-width:700px){
+.staff-header{padding:12px 18px}
+.staff-account{gap:8px}
+.staff-content{padding:42px 18px 65px}
+.admin-note button{margin-left:36px}
+}
+.profile-menu-wrap{position:relative;display:flex;align-items:center}
+.profile-trigger{display:flex;align-items:center;gap:9px;max-width:240px;padding:4px 10px 4px 4px;border:1px solid #e2e8e1;border-radius:999px;background:#fffefa;text-align:left;color:var(--ink)}
+.profile-avatar{width:34px;height:34px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#e5eee3;color:var(--green);font-size:12px;font-weight:800}
+.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-trigger-copy{min-width:0;display:grid;gap:2px}
+.profile-trigger-copy strong,.profile-trigger-copy small{max-width:175px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-trigger-copy strong{font-size:10px}
+.profile-trigger-copy small{font-size:9px;color:#819087}
+.profile-modal-layer{z-index:60}
+.profile-settings-dialog{width:min(500px,calc(100% - 26px));max-height:calc(100dvh - 26px);overflow:auto;padding:27px}
+.profile-settings-heading{display:flex;align-items:center;gap:13px;margin:0 0 18px}
+.profile-avatar-large{width:62px;height:62px;font-size:20px}
+.profile-settings-heading h2{font-family:var(--display);font-size:24px;margin:5px 0 0;letter-spacing:-1px}
+.profile-email-line{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid #e5eae3;border-radius:8px;background:#fafbf8}
+.profile-email-line svg{width:21px;height:21px;fill:none;stroke:var(--green);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.profile-email-line span{display:grid;gap:4px}
+.profile-email-line small,.profile-role-line>span{font-size:9px;color:#879289}
+.profile-email-line strong{font-size:11px;overflow-wrap:anywhere}
+.profile-role-line{display:flex;align-items:center;justify-content:space-between;padding:12px 1px;font-size:10px}
+.profile-role-line strong{color:#3c6850}
+.profile-form{margin:14px 0 0!important}
+.profile-avatar-picker{display:grid;gap:6px;margin:0 0 13px;padding:11px;border:1px dashed #abc3b0;border-radius:8px;background:#f7faf6;cursor:pointer}
+.profile-avatar-picker span{font-size:10px;font-weight:700;color:#46574e}
+.profile-avatar-picker small{font-size:9px;color:#879289}
+.profile-avatar-picker input{font-size:10px}
+.profile-success{padding:9px 11px;border:1px solid #cde4d0;border-radius:8px;background:#edf7ee;color:#2f6846;font-size:10px}
+.profile-signout{width:100%;margin-top:17px;padding:10px;border:1px solid #ead1cd;border-radius:8px;background:#fff7f5;color:#a9483e;font-size:10px;font-weight:700}
+.directory-search{margin:36px 0 24px;padding:22px;background:#fffefa;border:1px solid #e2e8e1;border-radius:12px}
+.directory-search h2{font-family:var(--display);font-size:22px;letter-spacing:-.8px;margin:9px 0 6px}
+.directory-search>div:first-child p{margin:0;color:#7b867e;font-size:11px;line-height:1.6}
+.directory-search-form{display:grid;grid-template-columns:minmax(0,1fr) 145px auto;gap:9px;margin-top:17px}
+.directory-search-input{display:flex;align-items:center;gap:9px;min-width:0;padding:0 11px;border:1px solid #dce4dc;border-radius:8px;background:#fff}
+.directory-search-input>span{color:var(--green);font-family:var(--serif);font-size:23px}
+.directory-search-input input{width:100%;height:42px;border:0;outline:0;font-size:11px}
+.directory-search-form select{border:1px solid #dce4dc;border-radius:8px;background:#fff;padding:0 9px;color:#405248;font-size:10px}
+.directory-empty{margin-top:16px;padding:16px;background:#f7f9f5;border-radius:8px;color:#748178;font-size:10px}
+.directory-results{display:grid;gap:8px;max-height:450px;overflow:auto;margin-top:15px}
+.directory-result{display:flex;align-items:flex-start;gap:11px;padding:12px;border:1px solid #e6ebe4;border-radius:9px}
+.directory-avatar{width:38px;height:38px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#e5eee3;color:var(--green);font-weight:800;font-size:12px}
+.directory-avatar img{width:100%;height:100%;object-fit:cover}
+.directory-avatar-hostel{border-radius:9px;background:#f7e9da;color:#b57651}
+.directory-main{min-width:0;flex:1;display:grid;gap:4px}
+.directory-kind{width:max-content;padding:3px 6px;border-radius:99px;background:#eef3ed;color:#4b6e58;text-transform:capitalize;font-size:8px;font-weight:700}
+.directory-main>strong{font-size:11px}
+.directory-main>small{font-size:9px;color:#77857c}
+.directory-main>p{margin:0;color:#5f6d64;font-size:9px;line-height:1.5}
+.directory-status{display:grid;justify-items:end;gap:8px;color:#63776a;text-align:right;text-transform:capitalize;font-size:9px}
+.directory-status a{color:var(--green);font-weight:700;white-space:nowrap}
+.staff-account .profile-trigger-copy{display:none}
+.staff-account .profile-trigger{max-width:none;padding:3px;border:0;background:transparent}
+@media(max-width:700px){
+.profile-trigger{max-width:46px;padding:4px}
+.profile-trigger-copy{display:none}
+.staff-account .profile-trigger-copy{display:none}
+.profile-settings-dialog{padding:24px 18px}
+.directory-search{padding:16px}
+.directory-search-form{grid-template-columns:1fr 1fr}
+.directory-search-input{grid-column:1/-1}
+.directory-search-form button{grid-column:1/-1}
+.directory-result{gap:8px;padding:9px}
+.directory-status{font-size:8px}
+}
+.landlord-dashboard-welcome{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.landlord-dashboard-welcome h1{margin-bottom:5px}
+.landlord-dashboard-welcome .staff-lead{margin-bottom:0}
+.verified-landlord-badge{display:inline-flex;align-items:center;gap:8px;flex:none;padding:10px 13px;border-radius:999px;background:#e7f3e8;color:#32714f;font-size:10px;font-weight:700}
+.verified-landlord-badge b{width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#cde5d0}
+.landlord-dashboard-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:28px 0}
+.landlord-dashboard-stats article{display:grid;gap:10px;padding:17px 18px;background:#fffefa;border:1px solid #e3e9e1;border-radius:10px}
+.landlord-dashboard-stats small{font-size:10px;color:#78867c}
+.landlord-dashboard-stats strong{font-family:var(--display);font-size:27px;letter-spacing:-1px}
+.landlord-listings-panel{padding:23px;background:#fffefa;border:1px solid #e3e9e1;border-radius:12px}
+.landlord-listings-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.landlord-listings-head h2{font-family:var(--display);font-size:21px;letter-spacing:-.8px;margin:6px 0 0}
+.landlord-empty-state{border:0;background:#f8faf6;padding:34px 18px}
+.landlord-empty-icon{width:48px;height:48px;margin:0 auto 11px;display:grid;place-items:center;border-radius:14px;background:#e8efe7;color:var(--green);font-size:25px}
+.landlord-hostel-list{display:grid;gap:9px}
+.landlord-hostel-card{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #e6ebe4;border-radius:9px}
+.landlord-hostel-icon{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:10px;background:#f7e9da;color:#b57651;font-size:21px}
+.landlord-hostel-info{flex:1;min-width:0;display:grid;gap:4px}
+.landlord-hostel-info strong{font-size:11px}
+.landlord-hostel-info small,.landlord-hostel-info time{font-size:9px;color:#78867c}
+.listing-status{padding:5px 8px;border-radius:99px;background:#f0f3ed;color:#65736a;text-transform:capitalize;font-size:8px;font-weight:700}
+.listing-status.status-approved{background:#e7f3e8;color:#32714f}
+.listing-status.status-pending{background:#fff4de;color:#936c31}
+.listing-status.status-rejected{background:#fff0ed;color:#a04e43}
+.landlord-hostel-map{font-size:9px;color:var(--green);font-weight:700;white-space:nowrap}
+.landlord-fee-reminder{display:flex;align-items:center;gap:11px;padding:14px;margin-top:18px;border:1px solid #eadcc8;border-radius:10px;background:#fff8ed}
+.landlord-fee-reminder>span{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:50%;background:#f3e4ce;color:#855b35;font-size:10px;font-weight:800}
+.landlord-fee-reminder p{display:grid;gap:4px;margin:0}
+.landlord-fee-reminder strong{font-size:10px;color:#493b2d}
+.landlord-fee-reminder small{font-size:9px;line-height:1.5;color:#786a5a}
+@media(max-width:700px){
+.landlord-dashboard-welcome{display:block}
+.verified-landlord-badge{margin-top:15px}
+.landlord-dashboard-stats{grid-template-columns:1fr;gap:8px}
+.landlord-dashboard-stats article{display:flex;align-items:center;justify-content:space-between}
+.landlord-listings-panel{padding:17px}
+.landlord-hostel-card{flex-wrap:wrap}
+.landlord-hostel-info{min-width:calc(100% - 60px)}
+.landlord-hostel-map{margin-left:50px}
+}
+/* Hostel listing flow and sign-in recovery */
+.landlord-listing-actions{display:flex;align-items:center;gap:8px}
+.account-load-overlay,.listing-modal-backdrop{position:fixed;inset:0;z-index:1200;background:rgba(15,28,23,.64);display:grid;place-items:center;padding:18px}
+.listing-modal{width:min(920px,100%);max-height:94vh;overflow:auto;background:var(--paper);box-shadow:0 28px 90px #0c1d1750;border:1px solid var(--line)}
+.listing-form-header{position:sticky;top:0;z-index:2;background:var(--paper);padding:25px 30px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:20px}
+.listing-form-header h2{margin:7px 0 4px;font-size:29px}
+.listing-form-header p,.room-section-heading p{margin:0;color:var(--muted);font-size:13px}
+.listing-close{align-self:flex-start;border:0;background:var(--mint);width:38px;height:38px;font-size:24px;color:var(--ink)}
+.listing-form{padding:0 30px 26px}
+.listing-form-section{padding:24px 0;border-bottom:1px solid var(--line)}
+.listing-form-section h3{margin:0 0 15px;font-size:17px}
+.listing-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.listing-form-grid label{display:grid;gap:7px;font-size:12px;font-weight:700;color:#44554d}
+.listing-form-grid input,.listing-form-grid select,.listing-form-grid textarea{width:100%;border:1px solid #d5ded5;background:#fff;padding:11px 12px;color:var(--ink);font-size:13px;outline-color:var(--green)}
+.listing-form-grid textarea{resize:vertical}
+.listing-form-grid small{font-weight:400;color:var(--muted)}
+.listing-full-width{grid-column:1/-1}
+.room-section-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.room-section-heading h3{margin:0 0 5px}
+.room-draft-card{border:1px solid var(--line);padding:17px;margin:12px 0;background:#fff}
+.room-draft-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.room-draft-title button{border:0;background:none;color:#9b4a3e;font-size:12px}
+.listing-fee-total{margin-top:20px;padding:17px 19px;background:#edf4ed;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.listing-fee-total span{font-size:13px;font-weight:700}
+.listing-fee-total strong{font-size:22px}
+.listing-fee-total small{grid-column:1/-1;color:var(--muted);font-size:12px}
+.listing-form-actions{display:flex;justify-content:flex-end;gap:10px;padding-top:20px}
+.landlord-hostel-card>.button{margin-left:auto}
+.listing-status.status-awaiting_payment{color:#8c5814;background:#fbefd5}
+@media(max-width:700px){
+.landlord-listing-actions{margin-top:14px;justify-content:space-between}
+.landlord-listings-head{align-items:flex-start;flex-direction:column}
+.listing-modal-backdrop{padding:0}
+.listing-modal{max-height:100vh;height:100vh}
+.listing-form-header{padding:20px}
+.listing-form{padding:0 20px 22px}
+.listing-form-grid{grid-template-columns:1fr}
+.listing-full-width{grid-column:auto}
+.room-section-heading{align-items:flex-start;flex-direction:column}
+.listing-form-actions{position:sticky;bottom:0;background:var(--paper);padding:12px 0}
+.listing-form-actions .button{flex:1}
+.landlord-hostel-card>.button{margin-left:0}
+}
+.landlord-dashboard-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:950px){
+.landlord-dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+.landlord-dashboard-stats{grid-template-columns:1fr}
+}
+.listing-payment-note{margin:22px 0 0;padding:16px;background:#edf4ed;color:var(--green-dark);font-size:13px;line-height:1.6}
+/* Shared small-screen fit for public, account, manager and admin pages */
+.room-directory-panel{margin:24px 0;padding:22px;background:#fffefa;border:1px solid #e3e9e1;border-radius:12px}
+.room-directory-heading{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.room-directory-heading h2{margin:6px 0;font-size:21px;letter-spacing:-.6px}
+.room-directory-heading p{margin:0;color:var(--muted);font-size:12px}
+.directory-secure-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:50%;background:#e8f1e7;color:var(--green);font-size:23px}
+.room-directory-search{display:grid;grid-template-columns:minmax(0,1fr) 170px auto;gap:9px;margin:18px 0}
+.room-directory-search input,.room-directory-search select,.room-charge-form input,.room-charge-form select,.room-payment-form input,.room-payment-form select{min-width:0;padding:11px;border:1px solid #dbe3d9;background:#fff;color:var(--ink);font-size:12px}
+.room-resident-list{display:grid;gap:9px}
+.room-resident-card{padding:14px;border:1px solid #e5ebe3;background:#fff}
+.room-resident-main{display:flex;align-items:center;gap:11px;min-width:0}
+.room-resident-avatar{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:50%;background:#e7f0e8;color:var(--green);font-weight:800}
+.room-resident-copy{flex:1;min-width:0;display:grid;gap:4px}
+.room-resident-copy strong{font-size:12px}
+.room-resident-copy small{font-size:10px;color:var(--muted);overflow-wrap:anywhere}
+.room-rent-indicator{display:grid;justify-items:end;gap:6px;flex:none}
+.room-rent-indicator strong{font-size:10px}
+.rent-status-pill{width:max-content;padding:5px 8px;border-radius:99px;background:#eef1eb;color:#617168;text-transform:capitalize;font-size:9px;font-weight:700}
+.rent-paid{background:#e6f3e7;color:#32714f}
+.rent-unpaid,.rent-overdue{background:#fff0e8;color:#a14c3e}
+.rent-partial{background:#fff4d9;color:#886525}
+.room-resident-actions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 0 49px}
+.room-resident-actions .button{font-size:10px;padding:9px 11px}
+.room-charge-form,.room-payment-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:9px;align-items:end;margin-top:12px;padding:12px;background:#f7f9f5}
+.room-charge-form label,.room-payment-form label{display:grid;gap:5px;font-size:10px;font-weight:700}
+.room-charge-form .button,.room-payment-form .button{white-space:nowrap}
+.room-charge-list{display:grid;gap:7px;margin:12px 0 0 49px}
+.room-charge-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:10px;background:#f7f9f5}
+.room-charge-row>div:first-child{display:grid;gap:4px;min-width:0}
+.room-charge-row strong{font-size:11px}
+.room-charge-row small{font-size:10px;color:var(--muted);overflow-wrap:anywhere}
+.room-charge-row>.button{font-size:10px;padding:9px}
+.room-charge-row .room-payment-form{grid-column:1/-1}
+.staff-content,.staff-header,.staff-page,.modal-layer,.listing-modal-backdrop{min-width:0;max-width:100%}
+.staff-content h1,.staff-content h2,.dialog-title,.onboarding-dialog h2{overflow-wrap:anywhere}
+@media(max-width:700px){
+.staff-header{padding:12px 16px;gap:10px}
+.staff-account{min-width:0;gap:8px}
+.staff-account>span{min-width:0;max-width:44vw}
+.staff-account strong{display:block;max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.staff-content{padding:30px 16px 52px}
+.staff-content>h1{font-size:clamp(29px,8vw,38px);line-height:1.12}
+.staff-lead{font-size:13px;line-height:1.65}
+.review-actions .button{flex:1 1 145px}
+.staff-queue-summary{flex-wrap:wrap;gap:10px}
+.staff-queue-summary>span:nth-child(2){flex:1;min-width:150px}
+.directory-main{min-width:0;overflow-wrap:anywhere}
+.directory-main p,.directory-main small{overflow-wrap:anywhere}
+.directory-status{max-width:32%;overflow-wrap:anywhere}
+.admin-note button{width:100%;justify-content:center}
+.landlord-dashboard-welcome>div{min-width:0}
+.landlord-listing-actions{width:100%;flex-wrap:wrap}
+.landlord-listing-actions .button{flex:1 1 130px}
+.landlord-hostel-card{min-width:0}
+.landlord-hostel-info{overflow-wrap:anywhere}
+.listing-modal{width:100%;max-width:100vw}
+.listing-form-grid label,.listing-form-grid input,.listing-form-grid select,.listing-form-grid textarea{min-width:0}
+.listing-form-actions{gap:8px}
+.listing-form-actions .button{padding:12px 10px;font-size:12px}
+.account-load-overlay .button{flex:1 1 120px}
+}
+@media(max-width:420px){
+.button-quiet{padding:9px 8px}
+.trust-section,.areas-section,.landlord-section{padding-left:18px;padding-right:18px}
+.staff-header{padding:10px 12px}
+.staff-header .brand-name{font-size:15px}
+.staff-account>span{max-width:39vw}
+.staff-account strong{max-width:39vw;font-size:10px}
+.staff-account small{font-size:8px}
+.staff-account .profile-trigger{margin-left:0}
+.staff-content{padding-right:12px;padding-left:12px}
+.directory-result{align-items:flex-start}
+.directory-avatar{flex:none}
+.directory-status{max-width:28%;white-space:normal}
+.review-card,.landlord-listings-panel{padding:14px}
+.review-actions .button{flex-basis:100%}
+.landlord-hostel-card{gap:8px;padding:10px}
+.landlord-hostel-info{min-width:calc(100% - 50px)}
+.landlord-hostel-card .listing-status{margin-left:46px}
+.landlord-hostel-map{margin-left:46px}
+.listing-form-header{padding:16px}
+.listing-form-header h2{font-size:24px}
+.listing-form{padding:0 15px 18px}
+.room-draft-card{padding:12px}
+.listing-fee-total{padding:14px}
+.listing-form-actions{flex-direction:column-reverse}
+.listing-form-actions .button{width:100%}
+.auth-dialog,.onboarding-dialog,.profile-settings-dialog{width:calc(100% - 20px);max-height:calc(100dvh - 20px);padding:22px 17px}
+.student-welcome-card .button{white-space:normal;line-height:1.35}
+}
+@media(max-width:700px){
+.room-directory-panel{padding:16px}
+.room-directory-search{grid-template-columns:1fr}
+.room-resident-main{align-items:flex-start;flex-wrap:wrap}
+.room-resident-copy{flex-basis:calc(100% - 55px)}
+.room-rent-indicator{width:100%;margin-left:49px;justify-items:start}
+.room-resident-actions{margin-left:0}
+.room-charge-form,.room-payment-form{grid-template-columns:1fr 1fr}
+.room-charge-form>.button,.room-payment-form>.button{grid-column:1/-1}
+.room-charge-list{margin-left:0}
+.room-charge-row{grid-template-columns:minmax(0,1fr) auto}
+.room-charge-row>.button{grid-column:1/-1}
+.room-charge-row .room-payment-form{grid-column:1/-1}
+}
+@media(max-width:420px){
+.room-directory-panel{padding:13px}
+.room-directory-search .button{width:100%}
+.room-resident-card{padding:10px}
+.room-resident-actions .button{flex:1 1 100%}
+.room-charge-form,.room-payment-form{grid-template-columns:1fr}
+.room-charge-form>.button,.room-payment-form>.button{grid-column:auto}
+.room-charge-row{grid-template-columns:1fr}
+.room-charge-row>.button{grid-column:auto}
+.room-directory-heading h2{font-size:18px}
+}
+/* Whole-room booking and holiday storage workflows */
+.landlord-booking-storage-panel,.student-accommodation-panel{margin:24px 0;padding:22px;background:#fffefa;border:1px solid #e3e9e1;border-radius:12px}
+.landlord-booking-storage-head,.student-account-panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
+.landlord-booking-storage-head h2,.student-account-panel-heading h2{margin:6px 0;font-family:var(--display);font-size:22px;letter-spacing:-.7px}
+.landlord-booking-storage-head p,.student-account-panel-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.landlord-ops-subsection,.student-account-subsection{display:grid;gap:10px;margin-top:18px;padding-top:17px;border-top:1px solid #e8ece5}
+.landlord-ops-subhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.landlord-ops-subhead h3,.student-account-subsection h3{margin:0;font-size:14px}
+.landlord-ops-subhead span{color:var(--muted);font-size:10px}
+.landlord-request-card,.student-assignment-card,.student-account-subsection>article{display:grid;gap:9px;padding:14px;border:1px solid #e5ebe3;background:#fff;min-width:0}
+.landlord-request-title{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.landlord-request-title h4{margin:7px 0 0;font-size:13px}
+.landlord-request-title small,.landlord-request-card>p,.student-assignment-card small,.student-account-subsection>article small{color:var(--muted);font-size:10px;line-height:1.6;overflow-wrap:anywhere}
+.landlord-request-card>p{margin:0}
+.landlord-request-card blockquote{margin:0;padding:10px 12px;background:#f7f9f5;border-left:3px solid #c8d8c7;color:#536257;font-size:11px;line-height:1.55;overflow-wrap:anywhere}
+.landlord-request-actions,.student-assignment-actions{display:flex;gap:8px;flex-wrap:wrap}
+.booking-payment-next-step{display:block;padding:10px;background:#fff4dd;color:#80622f;font-size:10px;line-height:1.55}
+.storage-approval-form{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:end}
+.storage-approval-form label,.student-storage-form label{display:grid;gap:5px;color:#59675d;font-size:10px;font-weight:700}
+.storage-approval-form input,.student-storage-form input,.student-storage-form textarea{width:100%;min-width:0;padding:10px;border:1px solid #dbe3d9;background:#fff;color:var(--ink);font:inherit;font-size:12px}
+.storage-approval-form .button{min-height:38px}
+.student-storage-form{grid-column:1/-1;display:grid;gap:9px;padding:12px;background:#f7f9f5}
+.student-storage-form>div{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.student-storage-form textarea{resize:vertical}
+@media(max-width:700px){
+.landlord-booking-storage-panel,.student-accommodation-panel{padding:16px}
+.landlord-booking-storage-head,.student-account-panel-heading{align-items:flex-start}
+.landlord-request-title{flex-direction:column}
+.student-assignment-actions .button,.student-assignment-card>.button{flex:1}
+.storage-approval-form{grid-template-columns:1fr 1fr}
+.storage-approval-form label{grid-column:1/-1}
+.storage-approval-form .button{grid-column:span 1}
+}
+@media(max-width:420px){
+.landlord-booking-storage-panel,.student-accommodation-panel{padding:13px}
+.landlord-booking-storage-head,.student-account-panel-heading{flex-direction:column}
+.landlord-ops-subhead{align-items:flex-start;flex-direction:column}
+.landlord-request-actions .button,.student-assignment-actions .button,.student-assignment-card>.button{width:100%;flex:1 1 100%}
+.storage-approval-form,.student-storage-form>div{grid-template-columns:1fr}
+.storage-approval-form label,.storage-approval-form .button{grid-column:auto}
+}
+.maps-brand-link{display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;color:var(--green);font-size:10px;font-weight:700;white-space:nowrap}
+.maps-brand-link img,.maps-brand-link svg{width:auto;height:22px;flex:none}
+.maps-brand-link b{font-size:13px}
+.booking-group-roster{display:grid;gap:7px;padding:11px;background:#f7f9f5}
+.booking-group-roster>strong{font-size:10px}
+.booking-group-roster>div{display:flex;justify-content:space-between;align-items:center;gap:9px;font-size:10px}
+.booking-group-roster>div>span:first-child{min-width:0;overflow-wrap:anywhere}
+.student-room-request-form label small{color:var(--muted);font-size:10px;line-height:1.5}
+.listing-fee-free{border-color:#c6dfc9;background:#eff8ef}
+.listing-fee-free strong{color:#287548}
+.landlord-editor-modal{max-height:94vh;overflow-y:auto}
+.landlord-editor-rooms{display:grid;gap:12px;margin:20px 0}
+.landlord-editor-room{display:grid;gap:12px;padding:15px;border:1px solid #e3e9e1;background:#fff}
+.landlord-editor-room .listing-form-grid{margin:0}
+.landlord-editor-actions,.landlord-editor-footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.landlord-editor-footer{justify-content:space-between;margin-top:20px;padding-top:15px;border-top:1px solid #e4e9e2}
+.landlord-editor-footer span{color:var(--muted);font-size:10px;line-height:1.5;max-width:360px}
+@media(max-width:700px){
+.landlord-editor-modal{width:100%;max-height:100dvh}
+.landlord-editor-room{padding:12px}
+.landlord-editor-actions .button{flex:1 1 140px}
+.landlord-editor-footer{align-items:stretch;flex-direction:column}
+.landlord-editor-footer .button{width:100%}
+}
+.student-support-center,.landlord-support-panel,.manager-issue-panel{margin:24px 0;padding:22px;background:#fffefa;border:1px solid #e3e9e1;border-radius:12px}
+.student-support-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:17px}
+.student-support-head h2{font-family:var(--display);font-size:22px;letter-spacing:-.7px;margin:6px 0}
+.student-support-head p,.student-support-section>p{font-size:11px;color:var(--muted);line-height:1.6;margin:0}
+.student-support-section{display:grid;gap:10px;padding:17px 0;border-top:1px solid #e6ebe4}
+.student-support-section h3{margin:0;font-size:14px}
+.student-support-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
+.student-support-form label,.student-payment-submit-form label,.support-note-label{display:grid;gap:5px;color:#59675d;font-size:10px;font-weight:700}
+.student-support-form input,.student-support-form select,.student-support-form textarea,.student-payment-submit-form input,.student-payment-submit-form select,.support-note-label input,.support-note-label textarea{width:100%;min-width:0;padding:10px;border:1px solid #dbe3d9;background:#fff;color:var(--ink);font:inherit;font-size:12px}
+.student-support-form label:has(textarea){grid-column:1/-1}
+.student-support-form .button{justify-self:start}
+.student-support-list{display:grid;gap:8px}
+.student-support-list h4{margin:8px 0 0;font-size:12px}
+.student-support-list article,.support-request-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;padding:13px;border:1px solid #e4eae2;background:#fff;min-width:0}
+.student-support-list article>div,.support-request-card>div:first-child{display:grid;gap:5px;min-width:0}
+.student-support-list article strong,.support-request-card strong{font-size:11px;overflow-wrap:anywhere}
+.student-support-list article small,.support-request-card small{color:var(--muted);font-size:10px;line-height:1.55;overflow-wrap:anywhere}
+.support-request-card{grid-template-columns:minmax(0,1fr);align-items:stretch}
+.support-request-card>div:first-child p{margin:3px 0;font-size:11px;line-height:1.6;overflow-wrap:anywhere}
+.support-request-actions{display:flex;gap:8px;flex-wrap:wrap}
+.support-note-label{width:100%}
+.support-request-actions .button{font-size:10px}
+@media(max-width:700px){
+.student-support-center,.landlord-support-panel,.manager-issue-panel{padding:16px}
+.student-support-head{align-items:flex-start}
+.student-support-form{grid-template-columns:1fr}
+.student-support-form label,.student-support-form textarea{grid-column:auto}
+.student-payment-submit-form label:last-of-type,.student-payment-submit-form .button{grid-column:1/-1}
+.student-support-list article{grid-template-columns:1fr}
+.support-request-card{padding:11px}
+.support-request-actions .button{flex:1 1 130px}
+}
+@media(max-width:420px){
+.student-support-center,.landlord-support-panel,.manager-issue-panel{padding:13px}
+.student-support-head{flex-direction:column}
+.student-support-head>.button{width:100%}
+.student-payment-submit-form label:last-of-type,.student-payment-submit-form .button{grid-column:auto}
+.support-request-actions .button{flex:1 1 100%;width:100%}
+}
+@media(max-width:420px){
+.issue-reply-form .button{width:100%}
+}
+.student-dashboard-page .staff-header{background:#fffefa}
+.student-dashboard-page .staff-content{max-width:1180px}
+.student-dashboard-welcome .staff-lead{margin:0;max-width:680px}
+.student-dashboard-search>.button{justify-self:start}
+@media(max-width:700px){
+.student-dashboard-search>.button{width:100%}
+.student-dashboard-page .staff-header{padding:12px 15px}
+}
+@media(max-width:360px){
+.student-dashboard-page .staff-header{padding:9px 10px;gap:6px}
+.student-dashboard-page .staff-header .brand{gap:5px}
+.student-dashboard-page .staff-header .brand-name{font-size:14px}
+.student-dashboard-page .staff-header .brand-mark{width:28px;height:28px}
+.student-dashboard-page .staff-account>span{max-width:34vw}
+.student-dashboard-page .staff-account strong{max-width:34vw;font-size:9px}
+.student-dashboard-page .staff-content{padding-right:10px;padding-left:10px}
+.student-dashboard-search .button{padding:11px 12px;font-size:12px}
+}
+.search-strip .search-button{min-height:48px;align-self:center;padding:13px 17px;white-space:nowrap}
+@media(max-width:700px){
+.search-strip .search-button{grid-column:1/-1;width:100%;justify-self:stretch}
+}
+@media(max-width:420px){
+.search-intro,.facility-filter,.maps-link,.search-strip .search-button{grid-column:auto}
+.maps-link,.search-strip .search-button{grid-column:1}
+}
+.landlord-free-room-banner{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding:15px 17px;background:#eef6ec;border:1px solid #d5e8d1;border-radius:10px}
+.free-room-gift{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:50%;background:#dcebd8;color:#367247;font-size:21px}
+.landlord-free-room-banner>div{flex:1;min-width:0}
+.landlord-free-room-banner strong{font-size:12px;color:#234c31}
+.landlord-free-room-banner p{margin:4px 0 0;font-size:10px;color:#607365}
+.landlord-free-room-used{margin:0 0 13px;padding:10px 12px;background:#f7f8f4;border:1px solid #e5e9e1;border-radius:8px;font-size:10px;color:#627166}
+.landlord-free-room-used strong{color:#26392c}
+.landlord-hostel-card>.button{flex:none}
+.landlord-listing-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:640px){
+.landlord-free-room-banner{align-items:flex-start;flex-wrap:wrap}
+.landlord-free-room-banner>div{flex:1 1 calc(100% - 56px)}
+.landlord-free-room-banner>.button{width:100%}
+.landlord-listing-actions .button{font-size:10px;padding:9px 10px}
+.landlord-hostel-card>.button{margin-left:46px;flex:1 1 100%}
+}
+.landing-header .main-nav button{border:0;background:transparent;color:#53645a;font-size:12px;font-weight:700}
+.landing-header .main-nav button:hover{color:var(--green)}
+.landing-hero .eyebrow{color:#e7c7a6}
+.landing-search .search-button{height:42px;padding:0 17px;font-size:11px;white-space:nowrap}
+@media(max-width:760px){
+.landing-header .button-quiet{font-size:10px}
+.landing-search .search-button{grid-column:1/-1;height:39px}
+}
+.student-browser-modal .listing-form-header{flex:none;background:#fffefa;border-bottom:1px solid #e3e9e1}
+.student-browser-modal .listing-form-header h2{font-family:var(--display);font-size:clamp(24px,4vw,32px);letter-spacing:-1.2px}
+.student-room-results{display:grid}
+.student-room-result{display:grid;grid-template-columns:minmax(260px,.86fr) minmax(0,1.4fr);gap:20px;padding:18px 20px;border-bottom:1px solid #e8ede6}
+.student-room-result:last-child{border-bottom:0}
+.student-room-gallery{min-width:0;align-self:start}
+.student-room-cover{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e7eee5}
+.student-room-no-image{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:#78887d;font-size:10px}
+.student-room-no-image img{width:70px;height:70px;object-fit:contain;opacity:.72}
+.student-room-thumbnails{display:flex;gap:7px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:thin}
+.student-room-thumbnails a{flex:0 0 69px;height:52px;overflow:hidden;border:1px solid #e2e8e0}
+.student-room-thumbnails img{width:100%;height:100%;object-fit:cover}
+.student-room-video{margin-top:9px;border:1px solid #e2e9e0;background:#f8faf7}
+.student-room-video summary{display:flex;align-items:center;gap:8px;padding:9px 11px;cursor:pointer;color:#285642;font-size:10px;font-weight:700;list-style:none}
+.student-room-video summary::-webkit-details-marker{display:none}
+.student-room-video summary span{width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#e2efe3;font-size:9px}
+.student-room-video video{display:block;width:100%;max-height:280px;background:#101814}
+.student-room-copy{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.student-room-topline{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;width:100%}
+.room-number-label{color:#819087;font-size:8px;letter-spacing:1.2px;font-weight:800}
+.student-room-topline h4{margin:4px 0 0;font-family:var(--display);font-size:18px;letter-spacing:-.4px}
+.room-available-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;background:#edf6ec;color:#3b7754;font-size:9px;font-weight:700}
+.room-available-pill i{width:6px;height:6px;border-radius:50%;background:#4f9b65}
+.student-room-rent{font-family:var(--display);font-size:25px;letter-spacing:-.7px;color:#254a38}
+.student-room-rent small{font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:0;color:#77857b}
+.student-room-facts{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:11px;background:#f5f8f3}
+.student-room-facts span{display:grid;gap:4px;min-width:0}
+.student-room-facts small{font-size:8px;color:#849086}
+.student-room-facts strong{font-size:10px;line-height:1.4;overflow-wrap:anywhere}
+.student-room-inclusions{margin:0;color:#6e7b72;font-size:10px;line-height:1.6}
+.student-room-inclusions b{color:#40574a}
+.student-room-inclusions i{color:#abb4aa}
+.student-room-house-details{width:100%;padding:9px 11px;border:1px solid #e5ebe3;background:#fff}
+.student-room-house-details summary{cursor:pointer;color:#4d6456;font-size:9px;font-weight:700}
+.student-room-house-details p{margin:8px 0 3px;color:#718077;font-size:10px;line-height:1.6}
+.student-room-house-details small{color:#718077;font-size:9px}
+.student-room-request-button{margin-top:auto;min-height:40px;font-size:10px}
+.student-room-request-form{width:100%;display:grid;gap:10px;margin-top:2px;padding:13px;background:#f2f6f1;border:1px solid #dce6dc}
+.student-room-request-form>strong{font-size:11px}
+.student-room-request-form>label{display:grid;gap:5px;font-size:9px;color:#55665b}
+.student-room-request-form input,.student-room-request-form textarea{width:100%;min-width:0;padding:9px;border:1px solid #dbe3d9;background:#fff;font-size:11px}
+.student-room-request-form>div{display:flex;justify-content:flex-end;gap:8px}
+.student-room-request-form label small{font-size:9px;line-height:1.5;color:#77857a}
+.admin-room-inventory{display:grid;gap:17px;margin-top:34px}
+.admin-room-count{padding:6px 9px;background:#edf3eb;color:#497052;font-size:9px;font-weight:700}
+.admin-room-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.admin-room-card{display:grid;gap:9px;padding:12px;background:#fbfcf8;border:1px solid #e5ebe3;min-width:0}
+.admin-room-card-top,.admin-room-occupancy{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.admin-room-number{font-family:var(--display);font-size:13px;font-weight:800;letter-spacing:.4px}
+.admin-room-type{font-size:11px;color:#3e5547}
+.admin-room-prices{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:9px 0;border-top:1px solid #e9eee7;border-bottom:1px solid #e9eee7}
+.admin-room-prices>span,.admin-room-occupancy>span:first-child{display:grid;gap:4px;min-width:0}
+.admin-room-prices small,.admin-room-occupancy small{color:#879187;font-size:8px}
+.admin-room-prices b,.admin-room-occupancy b{font-size:10px;overflow-wrap:anywhere}
+.admin-room-prices i{font-size:8px;font-style:normal;font-weight:500;color:#7b897e}
+.admin-rent-status{padding:5px 7px;background:#eef2ed;color:#79867d;font-size:8px;font-weight:700}
+.admin-rent-status.is-due{background:#fff0e8;color:#a85639}
+.admin-rent-status.is-clear{background:#edf6ed;color:#38714c}
+.admin-room-residents{display:grid;gap:4px;padding:8px;background:#fff;border-left:2px solid #80a68b;min-width:0}
+.admin-room-residents strong{font-size:8px;color:#53645a}
+.admin-room-residents p{margin:0;font-size:9px;line-height:1.5;overflow-wrap:anywhere}
+.admin-room-residents small{color:#7d8980;font-size:8px;line-height:1.5;overflow-wrap:anywhere}
+.admin-room-vacant{grid-template-columns:auto 1fr;align-items:center;border-left-color:#d0a878}
+.admin-room-vacant span{color:#b88b61}
+.admin-room-vacant p{color:#7d8980}
+@media(max-width:700px){
+.student-browser-modal .listing-form-header{padding:14px}
+.student-browser-modal .listing-form-header h2{font-size:23px}
+.student-room-result{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px}
+.student-room-gallery{width:100%}
+.student-room-cover{aspect-ratio:16/9;max-height:240px}
+.student-room-copy{gap:9px}
+.student-room-facts{gap:5px;padding:9px}
+.student-room-facts strong{font-size:9px}
+.student-room-rent{font-size:22px}
+.admin-inventory-heading>.button{align-self:stretch}
+.admin-inventory-filters>.button{grid-column:1/-1;width:100%}
+.admin-room-grid{grid-template-columns:1fr}
+}
+@media(max-width:380px){
+.landing-search .search-button{grid-column:2/3;grid-row:3}
+.student-room-facts{grid-template-columns:1fr 1fr}
+.student-room-facts span:last-child{grid-column:1/-1}
+}
+.landing-header .main-nav button{padding:12px 16px}
+.landing-splash-actions .button{gap:9px}
+@media(max-width:700px){
+.landing-header .main-nav.nav-open button{width:100%;padding:14px 4px;text-align:left}
+}
+.room-inventory-results{display:grid;gap:12px;margin-top:23px;min-width:0}
+.room-inventory-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.room-inventory-heading h3{margin:0;color:#243d30;font-family:var(--display);font-size:17px;letter-spacing:-.35px}
+.room-inventory-heading p{margin:4px 0 0;color:#79867b;font-size:10px}
+.room-inventory-count{padding:6px 9px;background:#edf3eb;color:#42684b;font-size:9px;font-weight:700;white-space:nowrap}
+.landlord-room-table-wrap{width:100%;overflow:auto;border:1px solid #e3e9e1;background:#fffefa;scrollbar-width:thin}
+.landlord-room-table{width:100%;min-width:720px;border-collapse:collapse;text-align:left}
+.landlord-room-table th{padding:11px 12px;background:#f3f7f1;border-bottom:1px solid #e2e9e0;color:#7a877c;font-size:8px;letter-spacing:.7px;text-transform:uppercase}
+.landlord-room-table td{padding:12px;border-bottom:1px solid #edf0eb;vertical-align:middle;color:#34483b;font-size:10px}
+.landlord-room-table tr:last-child td{border-bottom:0}
+.landlord-room-table tbody tr:hover{background:#fbfcf8}
+.landlord-room-table td:first-child,.landlord-room-table td:nth-child(2),.landlord-room-table td:nth-child(4){display:table-cell}
+.landlord-room-table td strong,.landlord-room-table td small{display:block}
+.landlord-room-table td strong{font-size:10px;font-weight:700}
+.landlord-room-table td small{margin-top:4px;color:#7e8a80;font-size:9px}
+.landlord-room-table td .listing-status{display:inline-block;font-size:8px}
+.landlord-room-table td .button{min-height:32px;padding:7px 10px;font-size:9px;white-space:nowrap}
+.landlord-room-table .room-assign-form{display:grid;gap:7px;min-width:190px;margin-top:8px}
+.landlord-room-table .room-assign-form label{display:grid;gap:4px;color:#647268;font-size:8px;font-weight:700}
+.landlord-room-table .room-assign-form input{width:100%;height:34px;padding:0 8px;border:1px solid #dce5da;background:white;font-size:9px}
+@media(max-width:700px){
+.room-inventory-heading h3{font-size:16px}
+.landlord-room-table-wrap{overflow:visible;border:0;background:transparent}
+.landlord-room-table{display:block;min-width:0;border:0;border-collapse:separate}
+.landlord-room-table thead{display:none}
+.landlord-room-table tbody{display:grid;gap:9px}
+.landlord-room-table tr{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;padding:7px 11px;background:#fffefa;border:1px solid #e3e9e1}
+.landlord-room-table td{display:grid!important;gap:4px;min-width:0;padding:9px 2px;border:0}
+.landlord-room-table td:before{content:attr(data-label);color:#829086;font-size:8px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.landlord-room-table td:first-child,.landlord-room-table td:last-child{grid-column:1/-1}
+.landlord-room-table td:first-child{border-bottom:1px solid #edf0eb;padding-bottom:10px}
+.landlord-room-table td:first-child strong{font-size:11px}
+.landlord-room-table td:last-child{border-top:1px solid #edf0eb}
+.landlord-room-table .room-assign-form{min-width:0}
+}
+.landlord-payment-settings{display:grid;gap:14px;margin:22px 0;padding:19px;background:#fffefa;border:1px solid #e2e9e0}
+.landlord-payment-settings-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
+.landlord-payment-settings-heading h2{margin:5px 0;font-family:var(--display);font-size:19px;letter-spacing:-.5px}
+.landlord-payment-settings-heading p{max-width:620px;margin:0;color:#728076;font-size:11px;line-height:1.6}
+.landlord-payment-settings-mark{width:35px;height:35px;display:grid;place-items:center;background:#eaf2e8;color:#376b4d;font-size:18px}
+.landlord-payment-settings-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.landlord-payment-settings-form>label{display:grid;align-content:start;gap:5px;color:#405347;font-size:10px;font-weight:700}
+.landlord-payment-settings-form>label small{min-height:24px;color:#849087;font-size:8px;font-weight:400;line-height:1.4}
+.landlord-payment-settings-form textarea{width:100%;min-height:67px;padding:9px;border:1px solid #dfe7dc;background:#fff;color:var(--ink);font:inherit;font-size:10px;line-height:1.5;resize:vertical}
+.landlord-payment-settings-footer{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;border-top:1px solid #e9eee7}
+.landlord-payment-settings-footer small{max-width:560px;color:#79867c;font-size:9px;line-height:1.5}
+.landlord-payment-settings-footer .button{flex:none}
+.student-landlord-payment-instructions{grid-column:1/-1;padding:10px 12px;background:#f1f6ef;border-left:3px solid #5b9165}
+.student-landlord-payment-instructions>strong{display:block;color:#31533c;font-size:10px}
+.student-landlord-payment-instructions p{margin:5px 0 0;color:#526356;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.student-landlord-payment-instructions p b{color:#31533c}
+.student-support-list>article:has(.student-landlord-payment-instructions){grid-template-columns:minmax(0,1fr) auto}
+.student-support-list>article:has(.student-landlord-payment-instructions)>.student-payment-submit-form{grid-column:1/-1}
+@media(max-width:760px){
+.landlord-payment-settings{padding:14px}
+.landlord-payment-settings-form{grid-template-columns:1fr}
+.landlord-payment-settings-form>label small{min-height:0}
+.landlord-payment-settings-footer{align-items:stretch;flex-direction:column}
+.landlord-payment-settings-footer .button{width:100%}
+.student-support-list>article:has(.student-landlord-payment-instructions){grid-template-columns:1fr}
+.student-landlord-payment-instructions{grid-column:1/-1}
+}
+.student-booking-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px 12px}
+.student-booking-card>.listing-status,.student-booking-card>strong,.student-booking-card>small,.student-booking-card>.booking-deposit-instructions,.student-booking-card>.booking-deposit-pending,.student-booking-card>.form-error,.student-booking-card>.booking-deposit-confirmed,.student-booking-card>.booking-deposit-form,.student-booking-card>.button{grid-column:1/-1;justify-self:start}
+.booking-deposit-instructions{width:100%;padding:11px 13px;background:#f1f6ef;border-left:3px solid #5b9165}
+.booking-deposit-instructions>strong{display:block;color:#31533c;font-size:10px}
+.booking-deposit-instructions p{margin:6px 0 0;color:#536458;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.booking-deposit-instructions p b{color:#31533c}
+.booking-deposit-instructions>small{display:block;margin-top:8px;color:#758277;font-size:9px;line-height:1.5}
+.booking-deposit-deadline{color:#a55d36!important;font-weight:700}
+.booking-deposit-pending{margin:0;padding:9px 11px;background:#fff5e5;color:#795e2c;font-size:10px;line-height:1.5}
+.booking-deposit-confirmed{color:#38714c;font-size:10px;font-weight:700}
+.booking-deposit-form{width:100%;display:grid;grid-template-columns:1fr 1.4fr;gap:9px}
+.booking-deposit-form label{display:grid;gap:5px;color:#526257;font-size:9px;font-weight:700}
+.booking-deposit-form input,.booking-deposit-form select{width:100%;height:38px;padding:0 9px;border:1px solid #dce5da;background:#fff;color:var(--ink);font-size:10px}
+.booking-deposit-form>small{grid-column:1/-1;color:#7d897e;font-size:9px}
+.booking-deposit-form>.button{grid-column:1/-1;justify-self:start}
+.booking-deposit-review-card>small{color:#748176;font-size:9px;line-height:1.5}
+.booking-deposit-review-card .landlord-request-actions{margin-top:4px}
+@media(max-width:700px){
+.student-booking-card{grid-template-columns:1fr}
+.booking-deposit-form{grid-template-columns:1fr}
+.booking-deposit-form>small,.booking-deposit-form>.button{grid-column:auto}
+.booking-deposit-form>.button{width:100%}
+.booking-deposit-review-card .landlord-request-actions{display:grid;grid-template-columns:1fr 1fr}
+.booking-deposit-review-card .landlord-request-actions .button{padding:10px 8px;font-size:9px}
+}
+.student-payment-submit-form input[type=file],.booking-deposit-form input[type=file]{height:auto;min-height:39px;padding:7px;background:#fff;font-size:9px}
+.manager-payment-cases-head p,.student-payment-case-panel .student-support-head p{margin:0;color:#728076;font-size:11px;line-height:1.6}
+.student-payment-case-panel .student-support-head{margin:0}
+.student-payment-case-panel .student-support-section{margin:0;padding:14px;background:#fff;border:1px solid #e9eee7}
+.student-payment-case-report>.button,.student-payment-case-report>.student-payment-case-form,.student-payment-case-report>.payment-case-open-label,.student-payment-case-history>p{grid-column:1/-1}
+@media(max-width:760px){
+.manager-payment-cases-head>.button{width:100%}
+.student-payment-case-panel .student-support-head{align-items:flex-start}
+.student-payment-case-report>.listing-status,.student-payment-case-history>.listing-status{justify-self:start}
+.student-payment-case-form .button{padding:10px 8px;font-size:9px}
+}
+.landing-splash-actions .button{min-height:45px;font-size:11px}
+.landing-splash-actions .button-light{background:#fffefa;color:#203c31}
+.landing-landlord-button{border:1px solid #ffffff88;background:#143a31a8;color:#fff}
+.admin-inventory-table .admin-room-number{font-size:12px}
+.admin-inventory-table .admin-room-type{color:#77847a;font-size:9px}
+@media(max-width:700px){
+.landing-splash-actions .button{flex:1;padding:12px 10px;font-size:10px}
+}
+/* Pending student room-link approvals inside the landlord room inventory. */
+.room-link-review-card{display:grid;gap:.3rem;margin-top:.75rem;padding:.8rem;border:1px solid rgba(16,91,63,.2);background:#f4faf6;border-radius:12px;min-width:220px}
+.room-link-review-card>strong{color:#183f30;font-size:.92rem}
+.room-link-review-card>small{color:#5f6f66;font-size:.78rem;line-height:1.4}
+.room-link-review-card .support-request-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.4rem}
+.room-link-review-card .button{font-size:.78rem;padding:.48rem .65rem}
+@media(max-width:720px){
+.room-link-review-card{min-width:0;margin:.5rem 0}
+.room-link-review-card .support-request-actions .button{flex:1}
+}
+.manager-room-assignments{margin:2rem 0;padding:clamp(1rem,3vw,2rem);background:#fff;border:1px solid #e4ebe6;border-radius:18px;box-shadow:0 12px 36px rgba(20,47,34,.06)}
+.manager-room-assignments-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.manager-room-assignments-head h2{margin:.3rem 0}
+.manager-room-assignments-head p{margin:.4rem 0;color:#64736b}
+.manager-room-search{display:flex;align-items:flex-end;gap:.75rem;margin:1.2rem 0}
+.manager-room-search label{display:grid;gap:.4rem;flex:1}
+.manager-room-search label span{font-size:.83rem;font-weight:650}
+.manager-room-search input{width:100%;min-width:0;padding:.8rem .9rem;border:1px solid #d6e0da;border-radius:10px;font:inherit}
+.manager-room-assignment-list{display:grid;gap:.7rem}
+.manager-room-assignment-card{display:grid;grid-template-columns:1fr 1.3fr auto;align-items:center;gap:1rem;padding:1rem 1.1rem;border:1px solid #e5ece7;border-radius:12px;background:#fbfdfb}
+.manager-room-assignment-card>div{display:grid;gap:.25rem;min-width:0}
+.manager-room-assignment-card strong{color:#183f30}
+.manager-room-assignment-card small{color:#64736b;line-height:1.4;overflow-wrap:anywhere}
+@media(max-width:700px){
+.manager-room-search{align-items:stretch;flex-direction:column}
+.manager-room-search .button{width:100%}
+.manager-room-assignment-card{grid-template-columns:1fr;gap:.65rem}
+.manager-room-assignments-head{align-items:center}
+}
+.student-subscription-heading .button{padding:8px 11px;font-size:10px}
+@media(max-width:520px){
+.student-subscription-heading .button{white-space:nowrap}
+.student-subscription-actions .button{width:100%}
+}
+.subscription-payment-history{display:grid;gap:9px;padding-top:13px;border-top:1px solid #e6ebe4}
+.subscription-payment-history-heading{display:flex;justify-content:space-between;gap:10px;font-size:11px}
+.subscription-payment-history-heading span{color:var(--muted);font-size:10px}
+.subscription-payment-history>p{margin:0;color:var(--muted);font-size:10px}
+.subscription-payment-list{display:grid;gap:7px}
+.subscription-payment-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 11px;border:1px solid #e6ebe4;background:#fff}
+.subscription-payment-row>div{min-width:0;display:grid;gap:4px}
+.subscription-payment-row>div strong{font-size:10px;color:#34463a}
+.subscription-payment-row>div small,.subscription-payment-row>small{font-size:9px;color:#7b877e;overflow-wrap:anywhere}
+.subscription-payment-row>small{grid-column:1}
+.subscription-payment-status{white-space:nowrap;padding:5px 8px;border-radius:99px;background:#f0f3ed;color:#65736a;text-transform:capitalize;font-size:8px;font-weight:700}
+.subscription-payment-status.status-succeeded{background:#e7f3e8;color:#32714f}
+.subscription-payment-status.status-pending{background:#fff4dc;color:#8b611f}
+.subscription-payment-status.status-failed,.subscription-payment-status.status-refunded{background:#fbe9e7;color:#9b463a}
+.landlord-listing-payment-tracking{color:#627267!important;font-size:9px!important}
+.pesapal-checkout-overlay{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:18px;background:rgba(13,28,20,.72);backdrop-filter:blur(8px)}
+.pesapal-checkout-sheet{width:min(1180px,100%);height:min(900px,calc(100dvh - 36px));display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;background:#f8faf6;border:1px solid rgba(255,255,255,.55);box-shadow:0 24px 90px rgba(0,0,0,.3)}
+.pesapal-checkout-header{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid #e4e9e1;background:#fffefa}
+.pesapal-checkout-brand,.pesapal-return-brand{display:flex;align-items:center;gap:10px;color:#24352a;text-decoration:none}
+.pesapal-checkout-brand>img,.pesapal-return-brand>img{width:42px;height:42px;object-fit:contain}
+.pesapal-checkout-brand>span,.pesapal-return-brand>span{display:grid;font-family:var(--display);font-weight:700;font-size:15px;line-height:1}
+.pesapal-checkout-brand>span>span,.pesapal-return-brand>span>span{color:var(--green)}
+.pesapal-checkout-brand small,.pesapal-return-brand small{margin-top:4px;font-family:var(--sans);font-size:8px;letter-spacing:1.3px;color:#7c877e}
+.pesapal-checkout-close{width:38px;height:38px;border:0;background:#f0f3ed;color:#405346;font-size:25px;cursor:pointer}
+.pesapal-checkout-content{display:grid;grid-template-columns:minmax(250px,.78fr) minmax(0,1.55fr);min-height:0}
+.pesapal-checkout-summary{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:30px 26px;overflow:auto;background:#f2f6f0;border-right:1px solid #e1e8de}
+.pesapal-checkout-summary h1{margin:0;font-family:var(--display);font-size:28px;line-height:1.05;letter-spacing:-1px;color:#20372a}
+.pesapal-checkout-summary>p{margin:0;font-size:12px;line-height:1.55;color:#68776b}
+.pesapal-checkout-amount{display:grid;gap:5px;width:100%;margin:9px 0 0;padding:17px;border:1px solid #dfe8dc;background:#fffefa}
+.pesapal-checkout-amount small,.pesapal-checkout-phone small{font-size:10px;color:#748176}
+.pesapal-checkout-amount strong{font-family:var(--display);font-size:31px;color:#264a33}
+.pesapal-checkout-phone{display:grid;gap:5px;width:100%;padding:13px 15px;border:1px solid #e0e7dd;background:rgba(255,255,255,.7)}
+.pesapal-checkout-phone strong{font-size:13px;color:#34473a}
+.pesapal-checkout-phone>span{font-size:9px;line-height:1.45;color:#78857b}
+.pesapal-checkout-security{display:flex;align-items:center;gap:10px;width:100%;margin-top:auto;padding-top:17px;border-top:1px solid #dfe6dc}
+.pesapal-checkout-security>span{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:50%;background:#e1eee0;color:#387148;font-size:20px}
+.pesapal-checkout-security p{display:grid;gap:4px;margin:0}
+.pesapal-checkout-security strong{font-size:10px;color:#3e5544}
+.pesapal-checkout-security small{font-size:9px;line-height:1.4;color:#79857b}
+.pesapal-open-link{width:100%;justify-content:center;font-size:10px}
+.pesapal-frame-wrap{position:relative;min-width:0;min-height:0;background:#fff}
+.pesapal-frame-wrap iframe{position:relative;z-index:1;width:100%;height:100%;min-height:610px;border:0;background:white}
+.pesapal-frame-loading{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fff;color:#536458;font-size:11px;pointer-events:none}
+.pesapal-frame-loading .account-route-spinner{width:28px;height:28px}
+.pesapal-checkout-footer{display:flex;justify-content:space-between;gap:12px;padding:10px 17px;background:#fffefa;border-top:1px solid #e4e9e1;color:#808a81;font-size:8px;letter-spacing:.5px}
+.pesapal-return-page{min-height:100dvh;display:grid;grid-template-rows:auto 1fr;justify-items:center;gap:30px;padding:25px 18px 50px;background:linear-gradient(145deg,#eff5ed,#fbfaf5 54%,#edf2e9)}
+.pesapal-return-brand{align-self:start;justify-self:start}
+.pesapal-return-card{width:min(520px,100%);align-self:center;display:flex;flex-direction:column;align-items:center;gap:12px;padding:36px 34px;background:#fffefa;border:1px solid #dfe7dc;box-shadow:0 18px 55px rgba(37,60,42,.1);text-align:center}
+.pesapal-return-icon{width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:#fff2d8;color:#86611e;font-size:28px;font-weight:700}
+.return-paid .pesapal-return-icon{background:#e5f2e4;color:#327049}
+.return-failed .pesapal-return-icon,.return-cancelled .pesapal-return-icon,.return-error .pesapal-return-icon{background:#f8e9e6;color:#99473d}
+.pesapal-return-icon.is-loading{animation:pesapal-pulse 1.2s ease-in-out infinite}
+.pesapal-return-card h1{margin:0;font-family:var(--display);font-size:31px;letter-spacing:-1px;color:#20372a}
+.pesapal-return-card>p{max-width:390px;margin:0;font-size:12px;line-height:1.55;color:#68776b}
+.pesapal-return-amount,.pesapal-return-reference{width:100%;display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:7px;padding:12px 14px;background:#f3f7f1;border:1px solid #e3e9df;text-align:left}
+.pesapal-return-amount span,.pesapal-return-reference small{font-size:10px;color:#667569}
+.pesapal-return-amount strong{font-family:var(--display);font-size:20px;color:#284c34}
+.pesapal-return-reference{align-items:flex-start;flex-direction:column;gap:5px}
+.pesapal-return-reference strong{font-size:10px;overflow-wrap:anywhere;color:#3c4d40}
+.pesapal-return-hint{width:100%;padding:11px 13px!important;background:#f9f5e9;color:#71603b!important;text-align:left}
+.pesapal-return-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;width:100%;margin-top:7px}
+.pesapal-return-actions .button{min-width:150px;justify-content:center}
+.pesapal-return-footer{margin-top:9px;color:#899188;font-size:8px;letter-spacing:1px}
+.pesapal-checkout-phone-form{display:grid;gap:7px;width:100%;padding:13px 15px;border:1px solid #dce7d9;background:rgba(255,255,255,.85)}
+.pesapal-checkout-phone-form label{font-size:10px;font-weight:700;color:#506153}
+.pesapal-checkout-phone-form input{width:100%;min-height:42px;padding:10px 11px;border:1px solid #dbe4d9;background:white;color:#26392c;font:inherit;font-size:13px;outline:none}
+.pesapal-checkout-phone-form input:focus{border-color:#4a7653;box-shadow:0 0 0 3px rgba(74,118,83,.12)}
+.pesapal-checkout-phone-form>small,.pesapal-checkout-phone-form>span{font-size:9px;line-height:1.4;color:#79857b}
+.pesapal-checkout-phone-form .button{width:100%;justify-content:center;margin-top:3px}
+.pesapal-checkout-phone-form .form-error{margin:0;font-size:9px}
+.pesapal-precheckout-preview{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:25px;text-align:center;color:#526256}
+.pesapal-precheckout-preview img{width:66px;height:66px;object-fit:contain}
+.pesapal-precheckout-preview strong{font-family:var(--display);font-size:21px;color:#274231}
+.pesapal-precheckout-preview span{font-size:12px}
+.pesapal-precheckout-preview small{max-width:340px;font-size:10px;line-height:1.5;color:#7c877e}
+@media(max-width:760px){
+.pesapal-checkout-overlay{padding:0;align-items:stretch}
+.pesapal-checkout-sheet{width:100%;height:100dvh;max-height:100dvh;border:0}
+.pesapal-checkout-header{padding:9px 13px}
+.pesapal-checkout-brand>img{width:35px;height:35px}
+.pesapal-checkout-content{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+.pesapal-checkout-summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:13px 15px;border-right:0;border-bottom:1px solid #e1e8de}
+.pesapal-checkout-summary .eyebrow,.pesapal-checkout-summary h1,.pesapal-checkout-summary>p,.pesapal-checkout-phone,.pesapal-checkout-security,.pesapal-open-link{grid-column:1/-1}
+.pesapal-checkout-summary h1{font-size:22px}
+.pesapal-checkout-summary>p{font-size:10px}
+.pesapal-checkout-amount{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin:4px 0 0;padding:9px 12px}
+.pesapal-checkout-amount strong{font-size:21px}
+.pesapal-checkout-phone{grid-column:1/-1;grid-template-columns:auto 1fr;align-items:center;gap:4px 10px;padding:8px 10px}
+.pesapal-checkout-phone small{grid-column:1}
+.pesapal-checkout-phone strong{grid-column:2;grid-row:1/3}
+.pesapal-checkout-phone>span{font-size:8px}
+.pesapal-checkout-security{display:none}
+.pesapal-open-link{padding:7px 10px;font-size:9px}
+.pesapal-frame-wrap iframe{min-height:400px}
+.pesapal-checkout-footer{padding:7px 10px;font-size:7px}
+.pesapal-return-page{gap:12px;padding:16px 12px 26px}
+.pesapal-return-card{padding:28px 18px}
+.pesapal-return-card h1{font-size:26px}
+}
+.pesapal-checkout-phone-form{grid-column:1/-1}
+@media(max-width:760px){
+.pesapal-checkout-phone-form{gap:5px;padding:8px 10px}
+.pesapal-checkout-phone-form input{min-height:37px}
+.pesapal-checkout-phone-form>small,.pesapal-checkout-phone-form>span{font-size:8px}
+.pesapal-checkout-phone-form .button{padding:9px 12px}
+}
+.landlord-dashboard-page{--paper:#fffefa;--cream:#f5f6f2;--line:#dfe5dc;--orange:#e28b5c;--display:'Manrope','DM Sans',sans-serif;--sans:'DM Sans',Arial,sans-serif;min-height:100vh;background:#f5f6f2;color:var(--ink)}
+
+/* Mobile landlord workspace polish */
+.landlord-dashboard-page,.landlord-dashboard-page *{min-width:0}
+.landlord-dashboard-page{overflow-x:clip}
+.landlord-dashboard-page .staff-content{width:min(100% - 32px,1160px);padding-top:clamp(24px,5vw,48px)}
+.landlord-dashboard-page .staff-header{position:sticky;top:0;z-index:40;padding-left:max(16px,calc((100vw - 1160px)/2));padding-right:max(16px,calc((100vw - 1160px)/2))}
+.landlord-dashboard-page .landlord-dashboard-welcome h1,.landlord-dashboard-page h2,.landlord-dashboard-page h3{overflow-wrap:anywhere}
+.landlord-hostel-card{min-width:0}
+.landlord-hostel-info small,.landlord-hostel-info time,.landlord-listing-payment-tracking{overflow-wrap:anywhere}
+.listing-modal-backdrop{overscroll-behavior:contain}
+.listing-modal{max-height:min(94dvh,1000px);overscroll-behavior:contain}
+.listing-form-grid>label,.room-draft-card,.room-draft-title{min-width:0}
+.listing-form-grid input,.listing-form-grid select,.listing-form-grid textarea,.room-directory-search input,.room-directory-search select,.room-assign-form input,.room-charge-form input,.room-charge-form select,.room-payment-form input,.room-payment-form select,.landlord-payment-settings-form textarea{min-width:0;max-width:100%}
+.listing-form-actions{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+.landlord-booking-storage-panel,.landlord-payment-settings,.room-directory-panel,.landlord-listings-panel,.landlord-support-panel{min-width:0;max-width:100%}
+@media(max-width:760px){
+  .landlord-dashboard-page .staff-content{width:100%;padding:24px 16px calc(40px + env(safe-area-inset-bottom))}
+  .landlord-dashboard-page .staff-header{min-height:64px;padding:9px 14px}
+  .landlord-dashboard-page .staff-header .brand{gap:7px}
+  .landlord-dashboard-page .staff-header .brand-mark{width:32px;height:32px}
+  .landlord-dashboard-page .staff-account{gap:8px}
+  .landlord-dashboard-page .staff-account>span{max-width:42vw}
+  .landlord-dashboard-page .staff-account strong{max-width:42vw;font-size:10px}
+  .landlord-dashboard-welcome{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px}
+  .landlord-dashboard-welcome>div{grid-column:1/-1}
+  .landlord-dashboard-welcome .verified-landlord-badge{grid-column:1/-1;justify-self:start;margin:0}
+  .landlord-dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:20px 0}
+  .landlord-dashboard-stats article{min-height:76px;gap:7px;padding:12px}
+  .landlord-dashboard-stats small{font-size:10px;line-height:1.35}
+  .landlord-dashboard-stats strong{font-size:24px}
+  .landlord-listings-panel,.room-directory-panel,.landlord-booking-storage-panel,.landlord-payment-settings,.landlord-support-panel{padding:15px;margin:16px 0}
+  .landlord-listings-head{gap:10px}
+  .landlord-listing-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:2px}
+  .landlord-listing-actions .button{min-height:42px;width:100%;font-size:12px}
+  .landlord-hostel-card{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:start;gap:8px 10px;padding:12px}
+  .landlord-hostel-icon{grid-row:1/3}
+  .landlord-hostel-info{grid-column:2/4;min-width:0}
+  .landlord-hostel-card>.listing-status,.landlord-hostel-card>.subscription-payment-status{grid-row:2;justify-self:start;align-self:center}
+  .landlord-hostel-map,.landlord-hostel-card>.button{grid-column:1/-1;margin:0!important;justify-self:stretch;width:100%;min-height:40px}
+  .landlord-hostel-map{display:flex;align-items:center;gap:8px;padding:8px 2px}
+  .landlord-free-room-banner{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;padding:13px}
+  .landlord-free-room-banner>.button{grid-column:1/-1;width:100%;min-height:42px}
+  .landlord-fee-reminder{align-items:flex-start;padding:12px}
+  .landlord-fee-reminder p{min-width:0}
+  .landlord-fee-reminder small{overflow-wrap:anywhere}
+  .room-directory-search{grid-template-columns:minmax(0,1fr)}
+  .room-directory-search input,.room-directory-search select,.room-directory-search .button{width:100%;min-height:44px}
+  .landlord-room-table tr{grid-template-columns:repeat(2,minmax(0,1fr));padding:7px 10px}
+  .landlord-room-table td{overflow-wrap:anywhere}
+  .landlord-room-table td:last-child .button,.room-assign-form .button{width:100%;min-height:42px;white-space:normal}
+  .room-link-review-card{min-width:0}
+  .room-resident-main{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:start}
+  .room-resident-copy{flex:initial;min-width:0}
+  .room-rent-indicator{grid-column:1/-1;width:100%;margin:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .room-resident-actions{display:grid;grid-template-columns:1fr;gap:7px;margin:12px 0 0}
+  .room-resident-actions .button{width:100%;min-height:42px}
+  .room-charge-form,.room-payment-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .room-charge-form>.button,.room-payment-form>.button{grid-column:1/-1;width:100%;min-height:42px}
+  .landlord-booking-storage-head,.landlord-payment-settings-heading{gap:10px}
+  .landlord-booking-storage-head h2,.landlord-payment-settings-heading h2{font-size:19px;line-height:1.2}
+  .landlord-booking-storage-head>.button{flex:none;min-height:40px}
+  .landlord-request-actions,.support-request-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .landlord-request-actions .button,.support-request-actions .button{width:100%;min-height:42px;padding:9px;font-size:11px}
+  .storage-approval-form,.student-storage-form>div{grid-template-columns:1fr}
+  .storage-approval-form>.button,.student-storage-form>.button{width:100%;min-height:42px}
+  .listing-modal-backdrop{display:block;padding:0;background:#f5f6f2}
+  .listing-modal{width:100%;height:100dvh;max-height:100dvh;border:0;box-shadow:none}
+  .listing-form-header{padding:calc(12px + env(safe-area-inset-top)) 16px 12px;gap:10px}
+  .listing-form-header h2{font-size:23px;line-height:1.15}
+  .listing-form-header p,.room-section-heading p{font-size:12px;line-height:1.45}
+  .listing-form-header .eyebrow{font-size:9px}
+  .listing-close{width:42px;height:42px;flex:none}
+  .listing-form{padding:0 16px calc(14px + env(safe-area-inset-bottom))}
+  .listing-form-section{padding:17px 0}
+  .listing-form-section h3{font-size:16px}
+  .listing-form-grid{grid-template-columns:1fr;gap:12px}
+  .listing-full-width{grid-column:auto}
+  .listing-form-grid label{font-size:12px}
+  .listing-form-grid input,.listing-form-grid select,.listing-form-grid textarea{min-height:44px;padding:11px 12px;font-size:16px}
+  .listing-form-grid textarea{min-height:80px}
+  .room-section-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px}
+  .room-section-heading>.button{min-height:40px;padding:9px 11px;white-space:nowrap}
+  .room-draft-card{padding:12px;margin:10px 0}
+  .room-draft-title{gap:8px}
+  .room-draft-title strong{font-size:12px;line-height:1.4}
+  .room-draft-title button{min-height:38px;padding:6px}
+  .listing-fee-total{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:13px}
+  .listing-fee-total small{font-size:11px;line-height:1.5}
+  .listing-form-actions{position:sticky;bottom:0;z-index:3;display:grid;grid-template-columns:1fr 1.5fr;gap:8px;margin:0 -16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fffefa;border-top:1px solid #e3e9e1;box-shadow:0 -8px 20px #1c38200d}
+  .listing-form-actions .button{width:100%;min-height:44px;padding:10px;font-size:12px;line-height:1.25;white-space:normal}
+  .pesapal-checkout-overlay{padding:0}
+  .pesapal-checkout-sheet{height:100dvh;max-height:100dvh}
+}
+@media(max-width:520px){
+  .landlord-dashboard-page .staff-content{padding-right:12px;padding-left:12px}
+  .landlord-dashboard-page .staff-header{padding-left:11px;padding-right:11px;gap:6px}
+  .landlord-dashboard-page .staff-header .brand-name{font-size:15px}
+  .landlord-dashboard-page .staff-account>span{max-width:35vw}
+  .landlord-dashboard-page .staff-account strong{max-width:35vw;font-size:9px}
+  .landlord-dashboard-stats{gap:7px}
+  .landlord-dashboard-stats article{min-height:69px;padding:10px}
+  .landlord-dashboard-stats small{font-size:9px}
+  .landlord-dashboard-stats strong{font-size:21px}
+  .landlord-listings-panel,.room-directory-panel,.landlord-booking-storage-panel,.landlord-payment-settings,.landlord-support-panel{padding:12px}
+  .landlord-listing-actions{grid-template-columns:1fr}
+  .landlord-hostel-card{grid-template-columns:32px minmax(0,1fr);gap:8px;padding:10px}
+  .landlord-hostel-icon{width:32px;height:32px;grid-row:1}
+  .landlord-hostel-info{grid-column:2;grid-row:1}
+  .landlord-hostel-card>.listing-status,.landlord-hostel-card>.subscription-payment-status{grid-row:auto;grid-column:2}
+  .landlord-hostel-card>.subscription-payment-status{justify-self:start}
+  .landlord-hostel-map,.landlord-hostel-card>.button{grid-column:1/-1}
+  .room-inventory-heading{align-items:flex-start}
+  .landlord-room-table tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 8px;padding:6px 9px}
+  .landlord-room-table td{padding:8px 1px}
+  .landlord-room-table td:nth-child(4){grid-column:1/-1}
+  .landlord-room-table td:last-child{grid-column:1/-1}
+  .landlord-room-table td:before{font-size:8px}
+  .landlord-room-table td .listing-status{white-space:normal}
+  .landlord-booking-storage-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+  .landlord-booking-storage-head>div{grid-column:1/-1}
+  .landlord-booking-storage-head>.button{grid-column:1/-1;width:100%}
+  .landlord-ops-subhead{align-items:flex-start;flex-direction:column}
+  .landlord-request-actions,.support-request-actions{grid-template-columns:1fr}
+  .room-charge-form,.room-payment-form{grid-template-columns:1fr}
+  .room-charge-form>.button,.room-payment-form>.button{grid-column:auto}
+  .listing-modal-backdrop{padding:0}
+  .listing-form-header{padding-right:12px;padding-left:12px}
+  .listing-form{padding-right:12px;padding-left:12px}
+  .listing-form-actions{grid-template-columns:1fr 1.35fr;margin-right:-12px;margin-left:-12px;padding-right:12px;padding-left:12px}
+  .listing-form-actions .button{font-size:11px}
+  .listing-form-actions .button:first-child{grid-column:1}
+  .listing-form-actions .button:last-child{grid-column:2}
+  .pesapal-checkout-summary{padding-top:max(9px,env(safe-area-inset-top))}
+  .pesapal-checkout-footer{padding-bottom:max(7px,env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){
+  .landlord-dashboard-page .staff-header .brand-name{font-size:13px}
+  .landlord-dashboard-page .staff-account>span{max-width:31vw}
+  .landlord-dashboard-page .staff-account strong{max-width:31vw;font-size:8px}
+  .landlord-dashboard-stats article{padding:8px}
+  .landlord-dashboard-stats small{font-size:8px}
+  .landlord-dashboard-stats strong{font-size:19px}
+  .landlord-room-table tr{grid-template-columns:1fr}
+  .landlord-room-table td:nth-child(4){grid-column:auto}
+  .listing-form-actions{grid-template-columns:1fr}
+  .listing-form-actions .button:first-child,.listing-form-actions .button:last-child{grid-column:auto}
+}
+
+/* Keep the hostel logo constrained inside its mobile header mark. */
+.landlord-dashboard-page .staff-header .brand-mark{width:35px;height:35px;flex:none;overflow:hidden}
+.landlord-dashboard-page .staff-header .brand-mark img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;padding:3px}
+@media(max-width:760px){.landlord-dashboard-page .staff-header .brand-mark{width:28px;height:28px}}
+@media(max-width:520px){.landlord-dashboard-page .staff-header .brand-mark{width:25px;height:25px}.landlord-dashboard-page .staff-header .brand-mark img{padding:2px}}
+@media(max-width:360px){.landlord-dashboard-page .staff-header .brand-mark{width:23px;height:23px}}
+
+/* Compact navigation brand: keep the logo thumbnail sized at every breakpoint. */
+.landlord-topnav{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding-top:8px;padding-bottom:8px}
+.landlord-nav-brand{display:inline-flex;align-items:center;gap:8px;min-width:0;color:var(--ink);text-decoration:none}
+.landlord-nav-brand>img{display:block!important;width:28px!important;height:28px!important;max-width:28px!important;max-height:28px!important;flex:0 0 28px;object-fit:contain;padding:1px}
+.landlord-nav-brand>span{display:grid;gap:2px;font-family:var(--display);font-size:13px;font-weight:800;line-height:1.1;white-space:nowrap}
+.landlord-nav-brand small{font-family:var(--sans);font-size:7px;font-weight:700;letter-spacing:1px;color:#718076}
+@media(max-width:520px){.landlord-topnav{min-height:54px;gap:7px;padding:7px 10px}.landlord-nav-brand{gap:6px}.landlord-nav-brand>img{width:24px!important;height:24px!important;max-width:24px!important;max-height:24px!important;flex-basis:24px}.landlord-nav-brand>span{font-size:11px}.landlord-nav-brand small{font-size:6px;letter-spacing:.8px}}
+@media(max-width:360px){.landlord-nav-brand>img{width:21px!important;height:21px!important;max-width:21px!important;max-height:21px!important;flex-basis:21px}.landlord-nav-brand>span{font-size:10px}}
+
+.structured-payment-settings{grid-template-columns:repeat(2,minmax(0,1fr))}
+.payment-method-select,.payment-method-details{min-width:0;margin:0;padding:14px;border:1px solid #e2e9e0;background:#fff}
+.payment-method-select{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.payment-method-select legend,.payment-method-details legend{padding:0 5px;color:#405347;font-size:11px;font-weight:800}
+.payment-method-select label{display:inline-flex;align-items:center;gap:8px;min-height:38px;color:#34483b;font-size:12px;font-weight:700}
+.payment-method-select input{width:17px;height:17px;accent-color:var(--green)}
+.payment-method-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;align-content:start}
+.payment-setting-field{display:grid;gap:6px;min-width:0;color:#405347;font-size:10px;font-weight:750}
+.payment-setting-field input,.payment-setting-field select{width:100%;min-width:0;min-height:42px;padding:9px 10px;border:1px solid #dfe7dc;background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:500}
+.payment-method-details>.payment-setting-field:has(select),.payment-method-details>.payment-setting-field:only-of-type{grid-column:1/-1}
+.structured-payment-settings>.landlord-payment-settings-footer{grid-column:1/-1}
+.legacy-payment-note{grid-column:1/-1;margin:0;padding:10px 12px;background:#fff8e9;color:#765c2e;font-size:10px;line-height:1.5}
+.landlord-nav-signout{min-height:38px;padding:0 12px;border:1px solid #dfe7dc;background:#fffefa;color:#34513e;font-size:11px;font-weight:750;white-space:nowrap}
+@media(max-width:760px){.structured-payment-settings{grid-template-columns:1fr}.payment-method-details{grid-template-columns:1fr 1fr}.landlord-nav-signout{min-height:40px;padding:0 10px}}
+@media(max-width:520px){.landlord-topnav .staff-account>span{display:none}.payment-method-details{grid-template-columns:1fr}.landlord-nav-signout{min-height:38px;padding:0 9px;font-size:10px}}
+.room-type-group-card>.room-draft-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.room-type-group-card>.room-draft-title>span{margin-left:auto;color:#718076;font-size:11px}
+.group-room-numbers{display:grid;gap:10px;padding:12px;border:1px solid #e3e9e1;background:#fbfcfa}
+.group-room-numbers>.room-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.group-room-numbers>.room-section-heading>div{display:grid;gap:4px}
+.group-room-numbers>.room-section-heading small{color:#728076;font-size:11px;line-height:1.45}
+.group-room-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;gap:10px;padding-top:10px;border-top:1px solid #e7ece6}
+.group-room-row>label{display:grid;gap:6px;color:#405347;font-size:10px;font-weight:750}
+.group-room-row input,.group-room-row select{width:100%;min-width:0;min-height:42px;padding:9px 10px;border:1px solid #dfe7dc;background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:500}
+@media(max-width:520px){.group-room-numbers>.room-section-heading{align-items:flex-start;flex-direction:column}.group-room-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.group-room-row>.button{grid-column:1/-1;justify-self:end}}
+.landlord-editor-group{display:grid;gap:12px;padding:15px;border:1px solid #e0e8df;background:#fff}
+.landlord-editor-group>h3{margin:0;color:#294536;font-size:16px}
+.landlord-group-media{display:grid;gap:10px;padding:12px;border:1px solid #e4eae2;background:#fbfcfa}
+.landlord-group-media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:9px}
+.landlord-group-media-grid figure{display:grid;gap:6px;margin:0;min-width:0}
+.landlord-group-media-grid img,.landlord-group-media-grid video{width:100%;height:120px;object-fit:cover;background:#17271f}
+.landlord-editor-group-rooms{display:grid;gap:9px}
+.listing-modal{border-radius:18px}
+.listing-form-grid>label input:not([type=file]),.listing-form-grid>label select,.listing-form-grid>label textarea,.group-room-row input,.group-room-row select{border-radius:10px}
+.room-draft-card,.landlord-editor-group,.landlord-editor-room,.group-room-numbers{border-radius:14px}
+.listing-form .button,.landlord-editor-modal .button,.listing-close{border-radius:10px}
+.maps-location-control{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.maps-location-control input{min-width:0}
+.maps-location-control .button{min-height:42px;padding:8px 12px;white-space:nowrap}
+.maps-location-field>small{color:#718076;font-size:10px;line-height:1.45}
+.maps-location-field{display:grid;align-content:start;gap:9px;min-width:0}
+.maps-get-location{justify-self:start;min-height:42px;padding:9px 14px;border-radius:10px}
+.maps-current-location{width:fit-content;color:#267048;font-size:11px;font-weight:750;text-decoration:none}
+.hs-room-type-card,.hs-card{border-radius:16px}
+.hs-room-gallery img,.hs-room-gallery video{border-radius:9px}
+@media(max-width:520px){.maps-location-control{grid-template-columns:1fr}.maps-location-control .button{justify-self:start}.listing-modal{border-radius:16px}}
+.landlord-layout { display: grid; grid-template-columns: 230px minmax(0,1fr); max-width: 1600px; margin: 0 auto; align-items: start; }
+.landlord-sidebar { position: sticky; top: 80px; padding: 24px 14px; }
+.landlord-sidebar > span { display: block; padding: 0 12px 12px; color: #607466; font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+.landlord-sidebar nav { display: grid; gap: 5px; }
+.landlord-sidebar button { display: flex; align-items: center; gap: 10px; text-align: left; padding: 11px 12px; border: 0; border-radius: 8px; background: transparent; color: #40574a; font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; }
+.landlord-sidebar button:hover, .landlord-sidebar button.active { background: #e5f1e8; color: #185b35; }
+.landlord-layout .landlord-page-content { width: 100%; max-width: none; min-width: 0; margin: 0; }
+@media (max-width: 800px) {
+  .landlord-layout { grid-template-columns: minmax(0,1fr); }
+  .landlord-sidebar { position: static; padding: 12px; }
+  .landlord-sidebar nav { display: flex; overflow-x: auto; }
+  .landlord-sidebar button { flex-shrink: 0; }
+}
+.landlord-payment-settings { border-radius: 16px; }
+.landlord-payment-settings-mark { border-radius: 10px; }
+.landlord-payment-settings .payment-method-select, .landlord-payment-settings .payment-method-details { border-radius: 12px; }
+.landlord-payment-settings .payment-setting-field input, .landlord-payment-settings .payment-setting-field select { border-radius: 8px; }

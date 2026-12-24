@@ -1,0 +1,226 @@
+.soko-shell{max-width:1180px;margin:0 auto;padding:18px 26px 64px;color:#183329}.soko-topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0 22px;border-bottom:1px solid #e5ece7}.soko-back,.soko-admin-switch{border:0;background:transparent;color:#365b49;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700}.soko-brand{display:flex;align-items:center;gap:10px}.soko-brand>span{width:40px;height:40px;border-radius:13px;background:#e4f2e9;color:#187448;display:grid;place-items:center}.soko-brand strong,.soko-brand small{display:block}.soko-brand small{font-size:11px;color:#74867c;margin-top:2px}.soko-admin-switch{padding:10px 14px;border-radius:12px;background:#eaf4ed}.soko-currency{font-size:12px;font-weight:800;color:#658071}.soko-hero{margin:30px 0 26px;border-radius:24px;background:linear-gradient(115deg,#eaf5ed,#f7f8ed);padding:38px 42px;display:flex;justify-content:space-between;align-items:center;gap:24px;overflow:hidden}.soko-kicker{font-size:11px;font-weight:800;letter-spacing:1.4px;color:#238255}.soko-hero h1,.soko-admin-heading h1{font:800 clamp(34px,5vw,54px)/1.05 Manrope, sans-serif;letter-spacing:-2px;margin:12px 0;color:#173b2c}.soko-hero h1 em{font-style:normal;color:#258657}.soko-hero p{max-width:570px;color:#63756a;line-height:1.7;margin:0}.soko-support-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.soko-support-links a{font-size:12px;font-weight:700;text-decoration:none;color:#176a43;background:#fff;padding:10px 13px;border-radius:10px}.soko-hero-art{width:210px;height:180px;flex-shrink:0;border-radius:25px;background:#d7eadb;color:#36875b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;transform:rotate(3deg)}.soko-hero-art span{font-size:11px;font-weight:700}.soko-market-tools{display:grid;gap:16px;margin:0 0 22px}.soko-search{height:48px;border:1px solid #dfe8e2;border-radius:13px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 15px;color:#779084}.soko-search input{border:0;outline:0;flex:1;min-width:0;font:inherit;color:#173b2c}.soko-categories{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.soko-categories button{white-space:nowrap;border:1px solid #dfe8e2;background:#fff;border-radius:30px;padding:8px 13px;font-size:12px;color:#50695c;cursor:pointer}.soko-categories button.selected{background:#1f754b;border-color:#1f754b;color:#fff}.soko-product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.soko-product-card{background:#fff;border:1px solid #e5ece7;border-radius:17px;overflow:hidden;box-shadow:0 5px 18px #1b4a3010}.soko-product-image{height:210px;background:#f0f4f1;position:relative;display:grid;place-items:center}.soko-product-image img{width:100%;height:100%;object-fit:cover}.soko-image-placeholder{display:flex;flex-direction:column;align-items:center;gap:8px;color:#91a69a}.soko-image-placeholder small{font-size:11px}.soko-featured,.soko-sold{position:absolute;top:11px;left:11px;border-radius:20px;padding:6px 9px;font-size:10px;font-weight:800;display:flex;align-items:center;gap:4px;background:#fff4d7;color:#92630b}.soko-sold{left:auto;right:10px;background:#fbe8e6;color:#9c3b34}.soko-product-copy{padding:16px}.soko-product-category{font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:800;color:#258657}.soko-product-copy h3{font-size:17px;margin:7px 0 5px;color:#193a2c}.soko-price{font-size:18px;color:#167246}.soko-product-copy p{font-size:12px;line-height:1.55;color:#687a70;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.soko-product-meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;color:#76877e;font-size:11px}.soko-availability{display:inline-block;border-radius:20px;background:#eef5ef;padding:5px 8px;color:#31734d;font-weight:700}.soko-contact-actions{display:flex;gap:8px;margin-top:14px}.soko-contact-actions a{flex:1;text-align:center;text-decoration:none;background:#1c754b;color:#fff;padding:9px 7px;border-radius:9px;font-size:11px;font-weight:800}.soko-contact-actions a+a{background:#edf5ef;color:#236d48}.soko-empty,.soko-loading{padding:52px 20px;text-align:center;color:#708277;display:flex;flex-direction:column;align-items:center;gap:10px}.soko-empty h3{margin:4px 0 0;color:#274c39}.soko-empty p{max-width:440px;font-size:13px;line-height:1.6;margin:0}.soko-empty button{border:0;border-radius:10px;background:#1e754a;color:#fff;padding:10px 16px;font-weight:700}.soko-notice{display:flex;gap:10px;align-items:flex-start;background:#f0f5f1;border-radius:13px;padding:14px;margin-top:25px;color:#63756a;font-size:12px;line-height:1.6}.soko-notice svg{flex-shrink:0;color:#258657}.soko-alert{padding:12px 14px;border-radius:10px;font-size:13px;display:flex;align-items:center;gap:8px}.soko-alert.error{background:#fff0ef;color:#a23e37}.soko-alert.success{background:#eaf6ed;color:#247247}.soko-admin-page{padding-top:30px}.soko-admin-heading{margin-bottom:24px}.soko-admin-heading h1{font-size:38px;margin:8px 0}.soko-admin-heading p{color:#6a7c71;font-size:13px}.soko-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}.soko-stat-grid>div{padding:16px;border-radius:14px;background:#eff6f0;display:grid;grid-template-columns:26px 1fr;column-gap:10px;align-items:center}.soko-stat-grid svg{grid-row:span 2;color:#258657}.soko-stat-grid strong{font-size:22px;color:#1e4a34}.soko-stat-grid small{font-size:11px;color:#738479}.soko-admin-grid{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(340px,1.2fr);gap:16px;align-items:start}.soko-admin-card{background:#fff;border:1px solid #e2ebe4;border-radius:16px;padding:20px;margin-bottom:16px}.soko-admin-card h2{font-size:17px;margin:0 0 7px;display:flex;align-items:center;gap:8px;color:#1d4c35}.soko-admin-card h2 svg{color:#288356}.soko-admin-card>p{font-size:12px;line-height:1.5;color:#718177;margin:0 0 16px}.soko-admin-card>label,.soko-form-row label{display:grid;gap:6px;font-size:11px;font-weight:700;color:#52695c;margin:12px 0}.soko-admin-card input:not([type=checkbox]),.soko-admin-card textarea,.soko-admin-card select,.soko-commission-row input{width:100%;border:1px solid #dce7df;border-radius:9px;padding:10px 11px;font:inherit;font-size:13px;color:#213d2f;background:#fff;min-width:0}.soko-admin-card textarea{resize:vertical}.soko-primary{width:100%;border:0;border-radius:10px;background:#1e754a;color:#fff;padding:12px;font-weight:800;cursor:pointer;margin-top:10px}.soko-primary:disabled{opacity:.6;cursor:wait}.soko-form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.soko-consent-row{display:grid;gap:8px;margin:12px 0}.soko-consent-row label{font-size:11px;color:#607368;display:flex;gap:8px;align-items:center}.soko-upload{border:1px dashed #a9c8b2;border-radius:12px;padding:16px;display:flex!important;align-items:center;gap:6px!important;color:#28764c!important;background:#f6faf6;cursor:pointer}.soko-upload span{font-weight:400;color:#77887d}.soko-upload input{font-size:11px!important}.soko-selected-files{font-size:11px;color:#467052;display:flex;gap:6px;align-items:center;overflow-wrap:anywhere}.soko-commission-preview{margin:12px 0;padding:11px;background:#f0f6f0;border-radius:9px;font-size:12px;color:#567060;display:flex;justify-content:space-between;gap:8px}.soko-commission-preview strong{color:#167246}.soko-commission-row{display:grid;grid-template-columns:1.3fr 1fr .7fr auto;gap:12px;align-items:end;padding:13px 0;border-top:1px solid #edf1ee}.soko-commission-row>div{display:grid;gap:4px}.soko-commission-row strong{font-size:13px;color:#294c38}.soko-commission-row small{font-size:10px;color:#809087}.soko-commission-row b{font-size:12px;color:#197448}.soko-commission-row label{font-size:10px;color:#65776c;display:grid;gap:5px}.soko-commission-row button,.soko-manage-product button{border:0;border-radius:8px;background:#1e754a;color:#fff;padding:10px 12px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}.soko-commission-row button:disabled{opacity:.5}.soko-inline-empty{padding:18px;color:#819087;font-size:12px}.soko-manage-product{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #edf1ee}.soko-manage-product>div{display:flex;align-items:center;gap:10px;min-width:0}.soko-manage-product img{width:48px;height:48px;object-fit:cover;border-radius:8px;background:#edf3ee}.soko-manage-product span{display:grid;gap:4px;min-width:0}.soko-manage-product strong{font-size:12px;color:#294b38}.soko-manage-product small{font-size:10px;color:#819087}.soko-manage-product select{max-width:130px}.soko-manage-product button{display:flex;align-items:center;gap:5px;background:#eef5ef;color:#2b7049}.soko-manage-product button.featured-on{background:#fff4d9;color:#93680f}.spin{animation:soko-spin 1s linear infinite}@keyframes soko-spin{to{transform:rotate(360deg)}}
+@media(max-width:850px){.soko-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.soko-admin-grid{grid-template-columns:1fr}.soko-commission-row{grid-template-columns:1fr 1fr}.soko-hero-art{width:150px;height:150px}}
+@media(max-width:600px){.soko-shell{padding:12px 14px 42px}.soko-topbar{flex-wrap:wrap}.soko-brand{order:-1;width:100%;justify-content:center}.soko-back{font-size:11px}.soko-admin-switch{font-size:11px}.soko-hero{padding:25px 20px;margin-top:20px}.soko-hero-art{display:none}.soko-hero h1{font-size:37px}.soko-product-grid{grid-template-columns:1fr 1fr;gap:10px}.soko-product-image{height:150px}.soko-product-copy{padding:11px}.soko-product-copy h3{font-size:14px}.soko-price{font-size:15px}.soko-product-copy p{font-size:11px}.soko-contact-actions{flex-direction:column}.soko-stat-grid{gap:7px}.soko-stat-grid>div{padding:10px;grid-template-columns:20px 1fr}.soko-stat-grid strong{font-size:18px}.soko-stat-grid small{font-size:9px}.soko-commission-row{grid-template-columns:1fr}.soko-manage-product{flex-wrap:wrap}.soko-manage-product select{flex:1}.soko-admin-heading h1{font-size:30px}}
+
+/* ===== Chuka Soko v2: stores, seller dashboard, admin ===== */
+.soko-nav{display:flex;gap:8px}.soko-nav button{border:0;background:#eaf4ed;color:#365b49;border-radius:12px;padding:10px 13px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer}.soko-nav button.active{background:#1e754a;color:#fff}
+.soko-support-links button{border:0;font:inherit;font-size:12px;font-weight:800;color:#fff;background:#1e754a;padding:10px 14px;border-radius:10px;cursor:pointer}
+.soko-tabs{display:flex;gap:8px;overflow-x:auto;margin:0 0 16px;padding-bottom:2px}.soko-tabs button{white-space:nowrap;border:1px solid #dfe8e2;background:#fff;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700;color:#50695c;cursor:pointer}.soko-tabs button.selected{background:#173b2c;border-color:#173b2c;color:#fff}
+.soko-store-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.soko-store-card{display:flex;gap:13px;align-items:center;text-align:left;border:1px solid #e5ece7;background:#fff;border-radius:16px;padding:15px;cursor:pointer;font:inherit;color:inherit;box-shadow:0 5px 18px #1b4a3010}.soko-store-card:hover{border-color:#9cc9ac}
+.soko-store-logo{width:54px;height:54px;border-radius:15px;background:#e4f2e9;color:#187448;display:grid;place-items:center;overflow:hidden;flex-shrink:0}.soko-store-logo img{width:100%;height:100%;object-fit:cover}.soko-store-logo.big{width:68px;height:68px;border-radius:18px}
+.soko-store-info{display:grid;gap:3px;min-width:0}.soko-store-info strong{font-size:15px;color:#193a2c;display:flex;align-items:center;gap:5px}.soko-store-info strong svg{color:#c08a14}.soko-store-info small{font-size:11px;color:#74867c}.soko-store-info em{font-style:normal;font-size:12px;color:#687a70;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.soko-store-head{display:flex;align-items:center;gap:16px;margin:26px 0 22px;flex-wrap:wrap}.soko-store-head h1{margin:0;font-size:28px;color:#173b2c}.soko-store-head small{color:#74867c}.soko-store-head p{margin:6px 0 0;color:#63756a;font-size:13px;max-width:560px}.soko-store-head>div{flex:1;min-width:200px}
+.soko-wa{background:#1c754b;color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:11px 16px;border-radius:11px}
+.soko-store-link{border:0;background:transparent;color:#2b7049;font:inherit;font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px;padding:6px 0 0;cursor:pointer}
+.soko-badge{display:inline-block;border-radius:20px;padding:4px 9px;font-size:10px;font-weight:800;text-transform:capitalize}.soko-badge.ok{background:#e6f4ea;color:#237248}.soko-badge.low{background:#fff4d7;color:#92630b}.soko-badge.out{background:#fbe8e6;color:#9c3b34}
+.soko-product-card.is-out .soko-product-image img{opacity:.55}
+.soko-contact-actions .soko-report{flex:0 0 auto;border:0;background:#f3f5f3;color:#8a9a90;border-radius:9px;padding:9px;cursor:pointer;display:grid;place-items:center}.soko-contact-actions .soko-report:hover{color:#a23e37;background:#fbe8e6}
+.soko-seller-page{padding-top:22px;max-width:760px;margin:0 auto}
+.soko-seller-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}.soko-seller-head h1{margin:2px 0;font-size:26px;color:#173b2c}.soko-seller-head small{color:#74867c}.soko-seller-head>div:nth-child(2){flex:1;min-width:160px}
+.soko-head-actions{display:flex;gap:8px;flex-wrap:wrap}
+.soko-ghost{border:1px solid #d5e3d9;background:#fff;color:#2b7049;border-radius:10px;padding:10px 14px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.soko-stat-grid.four{grid-template-columns:repeat(4,1fr)}.soko-stat-grid.four strong{font-size:20px}
+.soko-status-card{background:#f0f6f1;border:1px solid #d7e8dc;border-radius:16px;padding:22px;margin-bottom:16px;display:grid;gap:10px}.soko-status-card.bad{background:#fff3f1;border-color:#f1d2cd}.soko-status-card h2{margin:0;font-size:19px;color:#1d4c35}.soko-status-card.bad h2{color:#9c3b34}.soko-status-card p{margin:0;font-size:13px;line-height:1.6;color:#53675b}.soko-status-card a{justify-self:start;background:#1c754b;color:#fff;text-decoration:none;font-weight:800;font-size:12px;padding:10px 14px;border-radius:10px}.soko-status-card small{color:#7b8c82;font-size:11px}
+.add-btn{display:flex;align-items:center;justify-content:center;gap:7px;margin:0 0 16px}
+.soko-actions{display:flex;gap:10px;margin-top:10px}.soko-actions .soko-primary{margin-top:0}.soko-actions .soko-ghost{justify-content:center;padding:12px 18px}
+.soko-photos{display:grid;gap:6px;margin-bottom:6px}.soko-photos small{font-size:10px;color:#819087}.soko-photo-strip{display:flex;gap:8px;flex-wrap:wrap}
+.soko-photo{width:68px;height:68px;border-radius:12px;background:#f0f4f1;position:relative;overflow:hidden;display:grid;place-items:center;border:1px solid #e0e9e2}.soko-photo img{width:100%;height:100%;object-fit:cover}.soko-photo button{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;border:0;background:#000a;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.soko-photo.add{border:1.5px dashed #a9c8b2;color:#28764c;cursor:pointer;background:#f6faf6}.soko-photo.add input{display:none}.soko-photo.uploading{color:#28764c}
+.soko-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid #edf1ee;flex-wrap:wrap}.soko-row.paused{opacity:.65}
+.soko-row-main{display:flex;align-items:center;gap:11px;min-width:0;flex:1 1 220px}.soko-row-main img,.soko-row-noimg{width:50px;height:50px;border-radius:10px;object-fit:cover;background:#edf3ee;flex-shrink:0;display:grid;place-items:center;color:#91a69a}.soko-row-main span{display:grid;gap:3px;min-width:0}.soko-row-main strong{font-size:13px;color:#294b38}.soko-row-main small{font-size:11px;color:#819087;overflow-wrap:anywhere}
+.soko-qty{display:flex;align-items:center;gap:5px}.soko-qty button{width:32px;height:32px;border-radius:9px;border:1px solid #d5e3d9;background:#fff;color:#2b7049;display:grid;place-items:center;cursor:pointer;padding:0}.soko-qty button:disabled{opacity:.4;cursor:not-allowed}.soko-qty input{width:58px!important;text-align:center;padding:7px 4px!important;font-weight:800}
+.soko-row-actions{display:flex;gap:6px}.soko-row-actions button{border:0;border-radius:9px;background:#eef5ef;color:#2b7049;padding:9px 10px;font:inherit;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.soko-row-actions button:disabled{opacity:.5}.soko-row-actions button.danger{background:#fbe8e6;color:#9c3b34}.soko-row-actions button.primary{background:#1e754a;color:#fff}
+.soko-request{display:grid;grid-template-columns:1.4fr 1fr .6fr auto;gap:12px;align-items:end;padding:14px 0;border-top:1px solid #edf1ee}.soko-request>div:first-child{display:grid;gap:4px}.soko-request strong{font-size:14px;color:#294c38}.soko-request small{font-size:11px;color:#819087;overflow-wrap:anywhere}.soko-request a{font-size:11px;font-weight:700;color:#176a43}.soko-request label{font-size:10px;font-weight:700;color:#65776c;display:grid;gap:5px}.soko-request input{width:100%;border:1px solid #dce7df;border-radius:9px;padding:10px;font:inherit;font-size:13px;min-width:0}
+.soko-pay-form{display:grid;grid-template-columns:1.2fr .7fr 1fr 1fr auto;gap:8px;margin-bottom:14px;align-items:center}.soko-pay-form input,.soko-pay-form select{width:100%;border:1px solid #dce7df;border-radius:9px;padding:10px;font:inherit;font-size:13px;min-width:0}.soko-pay-form .soko-primary{margin-top:0;width:auto;padding:11px 14px}
+@media(max-width:850px){.soko-store-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.soko-request{grid-template-columns:1fr 1fr}.soko-request>div:first-child{grid-column:1/-1}.soko-pay-form{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.soko-store-grid{grid-template-columns:1fr}.soko-nav button{padding:8px 10px;font-size:11px}.soko-stat-grid.four{grid-template-columns:1fr 1fr}.soko-seller-head h1,.soko-store-head h1{font-size:22px}.soko-request{grid-template-columns:1fr}.soko-pay-form{grid-template-columns:1fr}.soko-row-actions.wide{flex-wrap:wrap}.soko-topbar{flex-wrap:wrap}.soko-nav{order:3;width:100%}.soko-nav button{flex:1;justify-content:center}}
+
+/* ===== v2.1: photos, WhatsApp buy/share, gallery, individual sellers ===== */
+.soko-product-image{cursor:pointer}
+.soko-product-image img,.soko-store-logo img,.soko-row-main>img,.soko-photo img,.soko-admin-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.soko-img-missing{display:grid;place-items:center;width:100%;height:100%;color:#9fb2a6;background:#eef3ef}
+.soko-photo-count{position:absolute;left:11px;bottom:11px;display:flex;align-items:center;gap:4px;background:#0f2c1fcc;color:#fff;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:800}
+.soko-product-copy h3[role=button]{cursor:pointer}
+.soko-product-copy h3[role=button]:hover{color:#167246}
+a.soko-buy{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;background:#1faa59;color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:12px 10px;border-radius:11px;box-shadow:0 3px 10px #1faa5933}
+a.soko-buy:hover{background:#188a47}
+.soko-contact-actions a.soko-share{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:#edf5ef;color:#236d48}
+.soko-store-link.static{cursor:default;color:#5c7468}
+.soko-store-cta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-left:auto}
+.soko-store-cta .soko-wa{display:inline-flex;align-items:center;gap:6px}
+.soko-store-cta .soko-share{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:#edf5ef;color:#236d48;font-weight:800;font-size:12px;padding:10px 13px;border-radius:10px}
+
+/* product modal + gallery */
+.soko-modal-backdrop{position:fixed;inset:0;background:#0b1f15d9;z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
+.soko-modal{position:relative;background:#fff;border-radius:20px;max-width:900px;width:100%;display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden;max-height:calc(100vh - 36px)}
+.soko-modal-close{position:absolute;top:10px;right:10px;z-index:3;border:0;width:34px;height:34px;border-radius:50%;background:#fffffff2;color:#1d4c35;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px #0003}
+.soko-gallery{background:#f0f4f1;display:flex;flex-direction:column;min-width:0}
+.soko-gallery-main{position:relative;aspect-ratio:1/1;display:grid;place-items:center;background:#e8eee9}
+.soko-gallery-main img{width:100%;height:100%;object-fit:contain;background:#e8eee9}
+.soko-gal-nav{position:absolute;top:50%;transform:translateY(-50%);border:0;width:38px;height:38px;border-radius:50%;background:#fffffff0;color:#1d4c35;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px #0003}
+.soko-gal-nav.prev{left:10px}.soko-gal-nav.next{right:10px}
+.soko-gal-count{position:absolute;left:10px;bottom:10px;background:#0f2c1fcc;color:#fff;font-size:11px;font-weight:800;border-radius:20px;padding:4px 9px}
+.soko-gallery-thumbs{display:flex;gap:8px;padding:10px;overflow-x:auto}
+.soko-gallery-thumbs button{flex:0 0 58px;height:58px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;background:#fff;cursor:pointer;opacity:.7}
+.soko-gallery-thumbs button.on{border-color:#1f754b;opacity:1}
+.soko-modal-info{padding:26px 24px;display:flex;flex-direction:column;gap:4px;overflow-y:auto;min-width:0}
+.soko-modal-info h2{font-size:22px;margin:6px 0 2px;color:#173b2c;line-height:1.2}
+.soko-price.big{font-size:24px}
+.soko-modal-desc{font-size:13px;line-height:1.65;color:#51665a;white-space:pre-wrap;margin:10px 0}
+.soko-modal-safe{font-size:11px;color:#7a8b81;line-height:1.5;margin-top:12px}
+
+/* sellers group + modes + individual listings */
+.soko-group-card{display:flex;align-items:center;gap:14px;background:#e9f7ee;border:1px solid #c7e6d2;border-radius:16px;padding:16px 18px;margin:16px 0}
+.soko-group-card>div{flex:1;min-width:0;display:grid;gap:3px}
+.soko-group-card strong{font-size:14px;color:#173b2c}.soko-group-card small{font-size:12px;color:#5b7568;line-height:1.4}
+.soko-group-icon{width:42px;height:42px;border-radius:50%;background:#1faa59;color:#fff;display:grid;place-items:center;flex-shrink:0}
+.soko-group-card a{background:#1faa59;color:#fff;text-decoration:none;font-weight:800;font-size:12px;padding:10px 15px;border-radius:10px;white-space:nowrap}
+.soko-mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.soko-mode-tabs button{text-align:left;border:1.5px solid #dce7df;background:#fff;border-radius:14px;padding:14px 16px;display:grid;gap:4px;cursor:pointer;font:inherit;color:#294c38}
+.soko-mode-tabs button small{font-size:11px;color:#738479;line-height:1.4}
+.soko-mode-tabs button.selected{border-color:#1f754b;background:#f0f8f2;box-shadow:0 0 0 3px #1f754b1a}
+.soko-pay-due{display:grid;gap:6px;font-size:11px;color:#8a5a0b;background:#fff6df;border-radius:10px;padding:9px 11px}
+.soko-pay-due strong{color:#6d4607}
+.soko-pay-due a{color:#fff;background:#1faa59;text-decoration:none;font-weight:800;border-radius:8px;padding:7px 10px;text-align:center}
+.soko-hint{font-size:11px;color:#7a8b81;margin:2px 0 8px}
+.soko-admin-logo{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;overflow:hidden;background:#eef3ef;color:#7a9a86;margin-bottom:4px}
+.soko-admin-logo.big{width:52px;height:52px}
+.soko-due{color:#8a5a0b;font-size:12px}
+
+@media(max-width:700px){
+  .soko-modal-backdrop{padding:0;align-items:flex-end}
+  .soko-modal{grid-template-columns:1fr;border-radius:20px 20px 0 0;max-height:94vh;overflow-y:auto}
+  .soko-gallery-main{aspect-ratio:4/3}
+  .soko-modal-info{padding:18px 16px 24px;overflow:visible}
+  .soko-mode-tabs{grid-template-columns:1fr}
+  .soko-group-card{flex-wrap:wrap}.soko-group-card a{width:100%;text-align:center}
+  .soko-store-cta{margin-left:0;width:100%}
+  a.soko-buy{font-size:12px;padding:11px 8px}
+}
+
+/* ===== v2.2: robust card layout (image can never push the buttons out) ===== */
+.soko-product-card{display:flex;flex-direction:column;min-width:0}
+.soko-product-image{height:auto;aspect-ratio:4/3;overflow:hidden;flex:0 0 auto}
+.soko-product-image>img,.soko-product-image>.soko-img-missing,.soko-product-image>.soko-image-placeholder{position:absolute;inset:0;width:100%;height:100%}
+.soko-product-image>img{object-fit:cover}
+.soko-product-copy{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.soko-product-copy h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.soko-product-copy p{-webkit-line-clamp:2;margin:4px 0}
+.soko-product-copy .soko-badge{align-self:flex-start}
+.soko-product-copy a.soko-buy{margin-top:auto}
+.soko-product-copy .soko-badge+.soko-store-link,.soko-product-copy .soko-store-link{margin-bottom:2px}
+a.soko-buy{width:100%;box-sizing:border-box;text-align:center;line-height:1.25}
+a.soko-buy span{min-width:0}
+.soko-contact-actions{flex-direction:row;flex-wrap:nowrap;align-items:stretch;margin-top:8px}
+.soko-contact-actions a{background:#edf5ef;color:#236d48;display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 8px}
+.soko-contact-actions a.soko-call{flex:0 0 auto}
+.soko-contact-actions a.soko-call{white-space:nowrap;font-size:11px}.soko-contact-actions a.soko-call span{font-variant-numeric:tabular-nums}
+.soko-product-title{display:block;align-self:flex-start;padding:0;border:0;background:transparent;color:#193a2c;font-size:17px;font-weight:800;line-height:1.25;text-align:left;cursor:pointer}.soko-product-title:hover{color:#167246}.soko-seller-contact{display:grid;gap:7px;margin-top:auto;padding-top:10px}.soko-seller-contact>b{color:#3b5948;font-size:11px}.soko-product-copy .soko-seller-contact a{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 8px;border-radius:9px;text-decoration:none;font-size:11px;font-weight:800}.soko-product-copy .soko-seller-contact .soko-buy{background:#1faa59;color:#fff}.soko-product-copy .soko-seller-contact .soko-call{background:#edf5ef;color:#236d48}.soko-product-copy .soko-seller-contact .soko-call span{margin-left:auto;font-size:10px}.soko-contact-actions{align-items:center}.soko-contact-actions>small{flex:1;color:#849087;font-size:9px;line-height:1.35}.soko-photo-strip{display:flex;gap:8px;overflow-x:auto}.soko-photo-strip button{display:grid;gap:4px;min-width:70px;max-width:125px;padding:5px;border:1px solid #dce7df;border-radius:9px;background:#fff;color:#8e4c45;font-size:9px;cursor:pointer}.soko-photo-strip img{width:70px;height:58px;object-fit:cover;border-radius:5px}.soko-photo-strip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.soko-contact-heading{margin:9px 0 0;color:#284b38;font-size:13px}.soko-form-actions{display:flex;gap:9px}.soko-quiet,.soko-secondary{padding:10px 13px;border:1px solid #dce7df;border-radius:9px;background:#fff;color:#345a43;font-size:12px;font-weight:700;cursor:pointer}.soko-reference-form{display:grid;grid-template-columns:minmax(120px,1fr) auto;gap:6px;align-items:end;margin-top:7px}.soko-reference-form label{display:grid;gap:4px;font-size:10px;color:#607368}.soko-reference-form input{height:34px;padding:0 9px;border:1px solid #d9e4dc;border-radius:8px;font:inherit;font-size:11px}.soko-reference-form button{height:34px;padding:0 10px;border:0;border-radius:8px;background:#1f754b;color:#fff;font-size:10px;font-weight:800;cursor:pointer}.soko-reference-form button:disabled{opacity:.55}.soko-reference-form>small{grid-column:1/-1}.soko-footer{display:flex;justify-content:center;gap:6px;margin-top:30px;color:#819087;font-size:10px}.soko-product-detail .soko-gallery>img{width:100%;height:100%;max-height:500px;object-fit:contain;background:#f0f4f1}
+.soko-contact-actions a+a{background:#edf5ef;color:#236d48}
+.soko-modal .soko-product-image{aspect-ratio:auto}
+
+/* store cards */
+.soko-store-card{flex-direction:column;align-items:stretch;gap:12px;padding:14px;cursor:default;min-width:0}
+.soko-store-card:hover{border-color:#cfe0d4}
+.soko-store-main{display:flex;gap:13px;align-items:center;text-align:left;border:0;background:transparent;padding:0;font:inherit;color:inherit;cursor:pointer;min-width:0;width:100%}
+.soko-store-info{display:grid;gap:3px;min-width:0;flex:1}
+.soko-store-info strong{display:flex;align-items:center;gap:5px;color:#193a2c;overflow-wrap:anywhere}
+.soko-store-info small{color:#74867c;font-size:12px}
+.soko-store-info em{font-style:normal;font-size:12px;color:#687a70;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.soko-store-logo{position:relative}
+.soko-store-logo>img{position:absolute;inset:0}
+.soko-store-actions{display:flex;gap:8px}
+.soko-store-actions a.soko-buy{margin-top:0;flex:1;padding:10px 8px;font-size:12px}
+.soko-store-actions .soko-visit{flex:0 0 auto;border:1px solid #d5e3d9;background:#fff;color:#2b7049;border-radius:11px;padding:10px 13px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.soko-store-head{align-items:flex-start}
+.soko-store-head .soko-store-logo.big{flex-shrink:0}
+.soko-store-cta{margin-left:0;width:100%}
+.soko-store-cta .soko-wa{background:#1faa59}
+
+@media(max-width:600px){
+  .soko-product-image{aspect-ratio:1/1}
+  .soko-product-copy{padding:10px}
+  .soko-product-copy p{display:none}
+  .soko-product-copy a.soko-buy{font-size:11px;padding:10px 6px;gap:5px}
+  .soko-contact-actions{flex-direction:row}
+  .soko-contact-actions a{font-size:11px;padding:8px 6px}
+  .soko-store-actions{flex-direction:column}
+  .soko-store-actions .soko-visit{width:100%}
+}
+
+.soko-service-meta{font-size:.82rem;color:var(--muted,#667085);line-height:1.5;margin:.45rem 0}
+
+.soko-support-avatar{width:24px;height:24px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:.35rem}
+
+/* Chuka Soko marketplace home: Jumia-style discovery with its own campus identity. */
+.soko-shell:has(.soko-hero){max-width:1280px;background:#fffdf8;min-height:100vh;padding:16px clamp(16px,4vw,48px) 64px}
+.soko-shell:has(.soko-hero) .soko-topbar{position:relative;gap:24px;padding:8px 0 16px;border-bottom:0}
+.soko-shell:has(.soko-hero) .soko-brand{order:-1;margin-right:auto}
+.soko-brand>span.soko-brand-logo{width:48px;height:48px;border-radius:14px;overflow:hidden;background:#fff;padding:0}
+.soko-brand-logo img{width:100%;height:100%;object-fit:cover}
+.soko-shell:has(.soko-hero) .soko-brand strong{font-size:17px;letter-spacing:-.3px;color:#174c32}
+.soko-shell:has(.soko-hero) .soko-brand small{font-size:11px}
+.soko-shell:has(.soko-hero) .soko-nav button{background:#fff4e8;color:#834c12;border:1px solid #f6dfc2;border-radius:10px}
+.soko-shell:has(.soko-hero) .soko-nav button:hover{background:#ffe8cb}
+.soko-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);grid-template-rows:1fr auto;align-items:center;min-height:310px;margin:12px 0 22px;padding:34px clamp(24px,5vw,64px);border-radius:22px;background:radial-gradient(circle at 82% 22%,#337b50 0,#1b5639 35%,#123d2b 78%);box-shadow:0 16px 38px #123d2b24;color:#fff}
+.soko-hero-copy{grid-column:1;grid-row:1;position:relative;z-index:1}
+.soko-hero .soko-kicker{color:#ffd08b}
+.soko-hero h1{font-size:clamp(36px,5vw,58px);color:#fff;letter-spacing:-2.2px;margin:12px 0}
+.soko-hero h1 em{color:#ffb13b}
+.soko-hero p{max-width:570px;color:#e4eee7;font-size:15px;line-height:1.65}
+.soko-hero-art{grid-column:2;grid-row:1;justify-self:end;width:min(100%,300px);height:250px;transform:none;border-radius:20px;background:#fff8e9;color:#194b32;overflow:hidden;padding:9px;box-shadow:0 12px 26px #071f1540}
+.soko-hero-art img{width:100%;height:calc(100% - 22px);object-fit:contain;border-radius:14px}
+.soko-hero-art span{font-size:10px;letter-spacing:.4px;text-transform:uppercase;color:#315d42}
+.soko-support-links{align-items:center;gap:9px;margin-top:22px}
+.soko-support-links button,.soko-support-links a{min-height:42px;border-radius:10px;padding:10px 14px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:12px}
+.soko-support-links button{background:#fff;color:#1c5838}
+.soko-support-links a.soko-shop-cta{background:#ff9f1c;color:#2a321e;box-shadow:0 5px 14px #0002}
+.soko-support-links a.soko-shop-cta:hover{background:#ffb13b}
+.soko-support-links a.soko-help-link{background:#ffffff14;color:#fff;border:1px solid #ffffff42}
+.soko-market-promise{grid-column:1/-1;grid-row:2;display:flex;gap:10px 24px;flex-wrap:wrap;margin-top:22px;padding-top:15px;border-top:1px solid #ffffff32;color:#e9f2eb;font-size:11px;font-weight:700}
+.soko-market-tools{gap:13px;margin:0 0 24px}
+.soko-search{height:54px;border-radius:12px;border:1px solid #e7e5dd;box-shadow:0 4px 15px #142a1910;padding:0 17px;color:#b86e16}
+.soko-search:focus-within{border-color:#ee9e33;box-shadow:0 0 0 3px #ee9e3325}
+.soko-search input{font-size:14px}
+.soko-shell:has(.soko-hero) .soko-tabs{margin:0;padding:0}
+.soko-shell:has(.soko-hero) .soko-tabs button{border-radius:9px 9px 0 0;padding:10px 15px}
+.soko-shell:has(.soko-hero) .soko-tabs button.selected{background:#1e754a;border-color:#1e754a}
+.soko-categories{gap:9px;padding:2px 1px 5px}
+.soko-categories button{border-radius:9px;padding:9px 15px;background:#fff;border-color:#e9e4d9;font-weight:700}
+.soko-categories button:hover{border-color:#e9a13d;color:#9a5d12}
+.soko-categories button.selected{background:#fff0d9;border-color:#f0a12e;color:#7a4a0b}
+.soko-market-listing-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:18px 0 15px;scroll-margin-top:16px}
+.soko-market-listing-heading h2{margin:5px 0 0;font-size:clamp(21px,3vw,28px);letter-spacing:-.7px;color:#193b2b}
+.soko-market-listing-heading small{color:#788277;font-size:12px;padding-bottom:4px}
+.soko-shell:has(.soko-hero) .soko-product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.soko-shell:has(.soko-hero) .soko-product-card{border-radius:13px;border-color:#ecebe4;box-shadow:0 3px 13px #2638280d;transition:transform .18s ease,box-shadow .18s ease}
+.soko-shell:has(.soko-hero) .soko-product-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #26382818}
+.soko-shell:has(.soko-hero) .soko-product-image{background:#f5f3ed}
+.soko-shell:has(.soko-hero) .soko-product-copy{padding:13px}
+.soko-shell:has(.soko-hero) .soko-price{color:#d46d05}
+.soko-shell:has(.soko-hero) a.soko-buy{background:#1e754a}
+.soko-shell:has(.soko-hero) .soko-notice{background:#f5f4ee;border:1px solid #ebe8de}
+@media(max-width:900px){.soko-shell:has(.soko-hero) .soko-product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.soko-hero-art{width:230px;height:220px}}
+@media(max-width:650px){
+  .soko-shell:has(.soko-hero){padding:10px 14px 40px}
+  .soko-shell:has(.soko-hero) .soko-topbar{gap:10px;padding-bottom:12px}
+  .soko-shell:has(.soko-hero) .soko-brand{width:auto;justify-content:flex-start;margin-right:auto}
+  .soko-brand>span.soko-brand-logo{width:42px;height:42px}
+  .soko-shell:has(.soko-hero) .soko-nav{order:initial;width:auto}
+  .soko-shell:has(.soko-hero) .soko-nav button{flex:initial;padding:9px 10px}
+  .soko-hero{grid-template-columns:1fr 102px;grid-template-rows:auto auto;min-height:0;padding:22px 18px;margin:8px 0 18px;gap:8px;border-radius:16px}
+  .soko-hero h1{font-size:clamp(30px,8vw,40px);letter-spacing:-1.4px;margin:9px 0}
+  .soko-hero p{font-size:12px;line-height:1.55}
+  .soko-hero-art{width:100px;height:112px;padding:5px;border-radius:13px;align-self:center;gap:3px}
+  .soko-hero-art img{height:calc(100% - 18px);border-radius:9px}
+  .soko-hero-art span{font-size:6px;letter-spacing:0}
+  .soko-support-links{gap:7px;margin-top:15px}
+  .soko-support-links button,.soko-support-links a{font-size:10px;min-height:37px;padding:8px 10px}
+  .soko-support-links a.soko-help-link{display:none}
+  .soko-market-promise{gap:8px 14px;margin-top:12px;padding-top:11px;font-size:9px}
+  .soko-search{height:48px}
+  .soko-market-listing-heading{margin:12px 0}
+  .soko-shell:has(.soko-hero) .soko-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .soko-shell:has(.soko-hero) .soko-product-copy{padding:9px}
+}

@@ -1,0 +1,6 @@
+.city-player { display: flex; flex-direction: column; height: 100dvh; width: 100%; background: #14161f; color: #f6f1e4; }
+.city-player-header { display: flex; align-items: center; gap: 16px; padding: 10px 16px; background: #1b2028; }
+.city-player-header a { display: inline-flex; align-items: center; gap: 7px; color: #f6f1e4; text-decoration: none; font-size: 13px; font-weight: 700; }
+.city-player-header div { flex: 1; display: grid; gap: 2px; }
+.city-player-header small { color: #c0c8d0; font-size: 11px; }
+.city-player iframe { flex: 1; min-height: 0; width: 100%; border: 0; }

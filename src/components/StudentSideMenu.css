@@ -1,0 +1,10 @@
+.student-layout { display: grid; grid-template-columns: 185px minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 20px; }
+.student-layout-content { min-width: 0; }
+.student-side-menu { position: sticky; top: 16px; display: grid; gap: 6px; padding: 10px; border: 1px solid #dce8df; border-radius: 16px; background: #fff; }
+.student-side-menu a { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 10px; color: #486153; text-decoration: none; font-size: 14px; font-weight: 700; }
+.student-side-menu a:hover, .student-side-menu a[aria-current="page"] { background: #e8f3ea; color: #17613a; }
+@media (max-width: 760px) {
+  .student-layout { grid-template-columns: 1fr; gap: 12px; }
+  .student-side-menu { position: static; display: flex; flex-wrap: wrap; padding: 6px; }
+  .student-side-menu a { flex: 1; justify-content: center; padding: 10px 6px; font-size: 12px; }
+}
