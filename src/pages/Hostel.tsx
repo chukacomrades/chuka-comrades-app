@@ -74,13 +74,18 @@ function ManagerPortal({ user }: { user: User | null }) {
     setLoading(true); setError('')
     try {
       if (user) {
-        // The student Hostel page uses the signed-in Chuka Comrades account.
-        // Do not require the separate hostel_account_roles table.
-        const table = role === 'student' ? 'student_profiles' : 'landlord_profiles'
-        const { data, error: profileError } = await supabase.from(table).select('*').eq('user_id', user.uid).maybeSingle()
-        if (profileError) throw profileError
-        setProfile(data)
-        if (role === 'student' && data) {
+        // Student identity comes from the main Chuka Comrades profiles table.
+        // Hostel-specific contact details remain in student_profiles.
+        if (role === 'student') {
+          const [{ data: identity, error: identityError }, { data: hostelProfile, error: hostelProfileError }] = await Promise.all([
+            supabase.from('profiles').select('display_name,registration_number').eq('id', user.uid).maybeSingle(),
+            supabase.from('student_profiles').select('*').eq('user_id', user.uid).maybeSingle(),
+          ])
+          if (identityError) throw identityError
+          if (hostelProfileError) throw hostelProfileError
+          if (!identity?.display_name || !identity?.registration_number) throw new Error('Complete your name and registration number in Class home before setting up Hostel.')
+          const data = { ...(hostelProfile ?? {}), user_id: user.uid, full_name: identity.display_name, registration_number: identity.registration_number }
+          setProfile(data)
           const { data: access, error: accessError } = await supabase.rpc('student_subscription_status')
           if (accessError) throw accessError
           setTrial((access?.[0] ?? null) as typeof trial)
@@ -90,7 +95,12 @@ function ManagerPortal({ user }: { user: User | null }) {
           if (paymentDetailsError) throw paymentDetailsError
           const detailsByBooking = new Map((paymentDetails ?? []).map((row: any) => [row.booking_id, row]))
           setStudentBookings(((bookings ?? []) as StudentHostelBooking[]).map((booking) => ({ ...booking, ...(detailsByBooking.get(booking.booking_id) ?? {}) })))
-        } else setTrial(null)
+        } else {
+          const { data, error: profileError } = await supabase.from('landlord_profiles').select('*').eq('user_id', user.uid).maybeSingle()
+          if (profileError) throw profileError
+          setProfile(data)
+          setTrial(null)
+        }
       } else setProfile(null)
       const { data: rows, error: listingError } = await supabase.from('hostel_listings').select('id,landlord_user_id,name,area,address,nearby_landmark,google_maps_url,provided_items,rent_inclusions').eq('listing_status', 'approved').order('created_at', { ascending: false })
       if (listingError) throw listingError
@@ -150,6 +160,30 @@ function ManagerPortal({ user }: { user: User | null }) {
       window.dispatchEvent(new Event('hostel-role-updated'))
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not submit your landlord application.') }
     finally { setBusy(false) }
+  }
+
+  async function saveStudentHostelContacts(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!supabase || !user || !profile || role !== 'student') return
+    const form = new FormData(event.currentTarget)
+    const phone = String(form.get('phone') ?? '').trim()
+    const whatsapp = String(form.get('whatsapp') ?? '').trim()
+    if (!phone || !whatsapp) { setError('Enter both your phone number and WhatsApp number.'); return }
+    setBusy(true); setError(''); setNotice('')
+    try {
+      const { error: saveError } = await supabase.from('student_profiles').upsert({
+        user_id: user.uid,
+        full_name: String(profile.full_name ?? ''),
+        registration_number: String(profile.registration_number ?? ''),
+        phone,
+        whatsapp,
+      }, { onConflict: 'user_id' })
+      if (saveError) throw saveError
+      setProfile((current) => current ? { ...current, phone, whatsapp } : current)
+      setNotice('Your Hostel contact details have been saved.')
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Could not save your contact details.')
+    } finally { setBusy(false) }
   }
 
   async function startSubscription() {
@@ -219,7 +253,16 @@ function ManagerPortal({ user }: { user: User | null }) {
       {user && loading ? <section className="student-loading-panel" role="status" aria-label="Loading Hostel"><span /><span /><span /></section> : !user ? <section className="hs-new-panel"><h2>Sign in to continue</h2><p>Sign in with your Chuka Comrades account to find a room or view your current room.</p><GoogleSignInButton onClick={() => { if (auth) void signInWithPopup(auth, googleProvider).catch(() => setError('Sign-in could not be completed. Please try again.')) }} label="Continue with Chuka Comrades" /></section> : <>
         {landlordOnly && !profile && <section className="hs-new-panel"><h2>Apply as a landlord</h2><p>Submit your details for accommodation manager verification. Listing tools unlock after approval.</p><form className="hs-new-form" onSubmit={(e) => void submitLandlord(e)}><label>Full name<input name="fullName" defaultValue={user.displayName ?? ''} required /></label><label>Phone number<input name="phone" type="tel" required /></label><label>WhatsApp number<input name="whatsapp" type="tel" required /></label>{fileField('selfie','Selfie')}{fileField('idFront','National ID front')}{fileField('idBack','National ID back')}{fileField('ownership','Proof of ownership')}<button className="hs-btn hs-btn-green" disabled={busy}>{busy ? 'Submitting…' : 'Submit for manager review'}</button></form><p className="hs-new-note"><ShieldCheck size={15} /> Documents are stored in your private verification folder.</p></section>}
         {profile && role === 'student' && <><section className="hs-new-panel hs-student-details">
-          {user.photoURL ? <img className="hs-student-avatar" src={user.photoURL} alt="Student profile" /> : <span className="hs-student-avatar" aria-label="Student profile image">{String(profile.full_name ?? user.displayName ?? 'S').charAt(0).toUpperCase()}</span>}
+          <div className="hs-student-identity">
+            {user.photoURL ? <img className="hs-student-avatar" src={user.photoURL} alt="Student profile" /> : <span className="hs-student-avatar" aria-label="Student profile image">{String(profile.full_name ?? user.displayName ?? 'S').charAt(0).toUpperCase()}</span>}
+            <div><span className="hs-kicker dark">STUDENT DETAILS FROM CLASS HOME</span><h2>{profile.full_name}</h2><p>{profile.registration_number}</p></div>
+          </div>
+          <form className="hs-new-form" onSubmit={(event) => void saveStudentHostelContacts(event)}>
+            <label>Phone number (used for payments)<input name="phone" type="tel" autoComplete="tel" defaultValue={String(profile.phone ?? '')} placeholder="e.g. 07XX XXX XXX" required /></label>
+            <p className="hs-new-note"><ShieldCheck size={15} /> Your phone number will be used for Hostel payment communication and payment processing.</p>
+            <label>WhatsApp number<input name="whatsapp" type="tel" autoComplete="tel" defaultValue={String(profile.whatsapp ?? '')} placeholder="e.g. 07XX XXX XXX" required /></label>
+            <button className="hs-btn hs-btn-green" disabled={busy}>{busy ? 'Saving…' : 'Save contact details'}</button>
+          </form>
         </section>
         {trial?.has_access === false && <div className="hs-student-subscribe"><span>Activate your semester hostel access.</span><button className="hs-btn hs-btn-green" onClick={() => void startSubscription()} disabled={busy}>{busy ? 'Opening…' : 'Subscribe with Pesapal'}</button></div>}
         </>}
