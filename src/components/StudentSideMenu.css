@@ -1,10 +1,8 @@
-.student-layout { display: grid; grid-template-columns: 185px minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 20px; }
+.student-layout { display: grid; grid-template-columns: 1fr; gap: 12px; align-items: start; margin-top: 20px; }
 .student-layout-content { min-width: 0; }
-.student-side-menu { position: sticky; top: 16px; display: grid; gap: 6px; padding: 10px; border: 1px solid #dce8df; border-radius: 16px; background: #fff; }
+.student-menu-wrap { position: relative; z-index: 40; display: flex; justify-content: flex-start; margin: 0 0 14px; }
+.student-menu-toggle { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 16px; border: 1px solid #dce8df; border-radius: 12px; background: #fff; color: #17613a; box-shadow: 0 5px 16px #173b2910; font: 800 14px inherit; cursor: pointer; }
+.student-menu-toggle small { margin-left: 5px; padding-left: 12px; border-left: 1px solid #dce8df; color: #64766a; font-size: 12px; font-weight: 650; }
+.student-side-menu { position: absolute; top: calc(100% + 8px); left: 0; display: grid; gap: 5px; width: min(250px, calc(100vw - 40px)); padding: 8px; border: 1px solid #dce8df; border-radius: 15px; background: #fff; box-shadow: 0 16px 38px #102b1c26; }
 .student-side-menu a { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 10px; color: #486153; text-decoration: none; font-size: 14px; font-weight: 700; }
 .student-side-menu a:hover, .student-side-menu a[aria-current="page"] { background: #e8f3ea; color: #17613a; }
-@media (max-width: 760px) {
-  .student-layout { grid-template-columns: 1fr; gap: 12px; }
-  .student-side-menu { position: static; display: flex; flex-wrap: wrap; padding: 6px; }
-  .student-side-menu a { flex: 1; justify-content: center; padding: 10px 6px; font-size: 12px; }
-}
