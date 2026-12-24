@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import type { User } from 'firebase/auth'
-import { ArrowLeft, BadgeCheck, Building2, Clock3, MapPin, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, BadgeCheck, Building2, Clock3, MapPin, Menu, ShieldCheck, X } from 'lucide-react'
 import { signInWithPopup, signOut } from 'firebase/auth'
 import { supabase } from '../lib/supabase'
 import { auth, googleProvider } from '../lib/firebase'
@@ -55,6 +55,7 @@ function ManagerPortal({ user }: { user: User | null }) {
   const [roomResidents, setRoomResidents] = useState<Record<string, { student_name: string; registration_number: string }[]>>({})
   const [studentBookings, setStudentBookings] = useState<StudentHostelBooking[]>([])
   const [studentHostelTab, setStudentHostelTab] = useState<'browse' | 'my'>('browse')
+  const [studentMenuOpen, setStudentMenuOpen] = useState(false)
   const [depositMethod, setDepositMethod] = useState<Record<string, string>>({})
   const [depositMessage, setDepositMessage] = useState<Record<string, string>>({})
   const [roomGroupMedia, setRoomGroupMedia] = useState<Record<string, GroupMedia[]>>({})
@@ -225,7 +226,16 @@ function ManagerPortal({ user }: { user: User | null }) {
         {profile && role === 'landlord' && <section className="hs-new-panel hs-new-welcome">{profile.verification_status === 'approved' ? <><BadgeCheck /><div><h2>Landlord profile approved</h2><p>Your landlord tools are ready.</p></div></> : <><Clock3 /><div><h2>Application {profile.verification_status === 'rejected' ? 'needs updates' : 'under review'}</h2><p>The accommodation manager will review your identity and ownership documents.</p></div></>}</section>}
       </>}
       {error && <p className="hs-error" role="alert">{error}</p>}{notice && <p className="hs-ok" role="status">{notice}</p>}
-      {!landlordOnly && <nav className="hs-new-tabs"><button className={studentHostelTab === 'browse' ? 'selected' : ''} onClick={() => setStudentHostelTab('browse')}>Find a Room</button><button className={studentHostelTab === 'my' ? 'selected' : ''} onClick={() => setStudentHostelTab('my')}>My Room</button></nav>}
+      {!landlordOnly && <div className="hs-student-menu-wrap">
+        <button type="button" className="hs-student-menu-toggle" aria-expanded={studentMenuOpen} aria-controls="hs-student-menu" onClick={() => setStudentMenuOpen(open => !open)}>
+          {studentMenuOpen ? <X size={18} /> : <Menu size={18} />} <span>Menu</span>
+          <small>{studentHostelTab === 'browse' ? 'Find a Room' : 'My Room'}</small>
+        </button>
+        {studentMenuOpen && <nav className="hs-student-menu" id="hs-student-menu" aria-label="Student hostel menu">
+          <button type="button" className={studentHostelTab === 'browse' ? 'selected' : ''} onClick={() => { setStudentHostelTab('browse'); setStudentMenuOpen(false) }}>Find a Room</button>
+          <button type="button" className={studentHostelTab === 'my' ? 'selected' : ''} onClick={() => { setStudentHostelTab('my'); setStudentMenuOpen(false) }}>My Room</button>
+        </nav>}
+      </div>}
       {!landlordOnly && studentHostelTab === 'browse' && <section className="hs-directory-section"><div className="hs-new-heading"><MapPin /><h2>Find a Room</h2></div>{loading ? <p className="hs-empty">Loading approved hostels…</p> : listings.length === 0 ? <p className="hs-empty">No approved hostel listings are available yet.</p> : <div className="hs-grid">{listings.map((item) => {
         const hostelRooms = rooms[item.id] ?? []
         const roomTypeGroups = [...new Set(hostelRooms.map((room) => room.room_type))]
