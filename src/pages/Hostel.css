@@ -395,3 +395,13 @@
 .hs-student-menu{position:absolute;top:calc(100% + 8px);right:0;display:grid;gap:4px;width:min(230px,calc(100vw - 40px));padding:7px;border:1px solid #dce7de;border-radius:14px;background:#fff;box-shadow:0 16px 38px #102b1c26}
 .hs-student-menu button{width:100%;min-height:43px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:#334b3b;text-align:left;font:750 13px 'DM Sans',sans-serif;cursor:pointer}
 .hs-student-menu button:hover,.hs-student-menu button.selected{background:#edf6ef;color:#17613d}
+
+
+.hs-semester-fee-agreement{margin:18px 0;padding:20px;border:1px solid #dce8dd}
+.hs-semester-fee-agreement h2{margin:6px 0;font-size:1.35rem}
+.hs-semester-fee-agreement>p{margin:8px 0 14px;color:#58665d;line-height:1.55}
+.hs-semester-fee-check{display:flex;align-items:flex-start;gap:10px;font-weight:650;cursor:pointer}
+.hs-semester-fee-check input{width:18px;height:18px;margin:2px 0 0;accent-color:#21834b;flex:0 0 auto}
+.hs-student-identity{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.hs-student-identity h2{margin:5px 0 2px}
+.hs-student-identity p{margin:0;color:#65736a}
