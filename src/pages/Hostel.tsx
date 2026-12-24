@@ -15,7 +15,6 @@ type Role = 'student' | 'landlord'
 type FileKey = 'studentFront' | 'studentBack' | 'selfie' | 'idFront' | 'idBack' | 'ownership'
 type Listing = { id: string; landlord_user_id: string; landlord_phone?: string | null; landlord_whatsapp?: string | null; name: string; area: string; address: string | null; nearby_landmark: string | null; google_maps_url: string | null; provided_items: string | null; rent_inclusions: string | null }
 type GroupMedia = { group_id: string; media_type: 'image' | 'video'; storage_path: string }
-type AcademicDefaults = { faculty: string; course: string; year: number; semester: number; fullName?: string; registrationNumber?: string }
 type StudentHostelBooking = { booking_id: string; room_id: string; hostel_name: string; room_number: string; area: string; booking_status: string; deposit_amount_kes: number; rent_kes: number; rent_period: string; requested_start: string; reservation_expires_at: string | null; created_at: string; is_my_hostel: boolean; mpesa_instructions: string | null; bank_instructions: string | null; cash_instructions: string | null; deposit_report_status: string | null; transaction_message: string | null; reported_at: string | null }
 
 const emptyFiles: Record<FileKey, File | null> = { studentFront: null, studentBack: null, selfie: null, idFront: null, idBack: null, ownership: null }
@@ -49,10 +48,7 @@ function ManagerPortal({ user }: { user: User | null }) {
   </main></div>
 }function HostelPortal({ user, landlordOnly = false }: { user: User | null; landlordOnly?: boolean }) {
   const [role, setRole] = useState<Role>(landlordOnly ? 'landlord' : 'student')
-  const [claimedRole, setClaimedRole] = useState<Role | null>(null)
-  const [hasStudentData, setHasStudentData] = useState(false)
   const [profile, setProfile] = useState<Record<string, any> | null>(null)
-  const [academic, setAcademic] = useState<AcademicDefaults | null>(null)
   const [trial, setTrial] = useState<{ trial_ends_at: string; paid_until: string | null; has_access: boolean; access_type: string } | null>(null)
   const [listings, setListings] = useState<Listing[]>([])
   const [rooms, setRooms] = useState<Record<string, any[]>>({})
@@ -79,18 +75,10 @@ function ManagerPortal({ user }: { user: User | null }) {
       if (user) {
         // The student Hostel page uses the signed-in Chuka Comrades account.
         // Do not require the separate hostel_account_roles table.
-        if (role === 'student') {
-          const { data: classData } = await supabase.from('profiles').select('class_faculty,class_course,class_year,class_semester,display_name,registration_number').eq('id', user.uid).maybeSingle()
-          if (classData) {
-            setAcademic({ faculty: classData.class_faculty ?? '', course: classData.class_course ?? '', year: classData.class_year ?? 1, semester: classData.class_semester ?? 1, fullName: classData.display_name ?? user.displayName ?? '', registrationNumber: classData.registration_number ?? '' })
-            if (classData.class_faculty && classData.class_course) setHasStudentData(true)
-          }
-        }
         const table = role === 'student' ? 'student_profiles' : 'landlord_profiles'
         const { data, error: profileError } = await supabase.from(table).select('*').eq('user_id', user.uid).maybeSingle()
         if (profileError) throw profileError
         setProfile(data)
-        if (role === 'student' && data) setHasStudentData(true)
         if (role === 'student' && data) {
           const { data: access, error: accessError } = await supabase.rpc('student_subscription_status')
           if (accessError) throw accessError
@@ -147,29 +135,11 @@ function ManagerPortal({ user }: { user: User | null }) {
     return path
   }
 
-  async function submitStudent(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault(); if (!supabase || !user) return
-    if (!academic?.fullName || !academic.registrationNumber || !academic.course) { setError('Complete your student profile on Home first.'); return }
-    const form = new FormData(event.currentTarget); setBusy(true); setError(''); setNotice('')
-    try {
-      const { error: roleError } = await supabase.rpc('hostel_claim_account_role', { p_role: 'student' })
-      if (roleError) throw roleError
-      setClaimedRole('student')
-      const { error: saveError } = await supabase.from('student_profiles').upsert({ user_id: user.uid, full_name: String(form.get('fullName')).trim(), registration_number: String(form.get('registrationNumber')).trim().toUpperCase(), faculty: String(form.get('faculty')), course: String(form.get('course')).trim(), year_of_study: Number(form.get('year')), semester: Number(form.get('semester')), phone: String(form.get('phone')).trim(), whatsapp: String(form.get('whatsapp')).trim(), subscription_plan: 'semester', rules_accepted_at: new Date().toISOString() }, { onConflict: 'user_id' })
-      if (saveError) throw saveError
-      setFiles(emptyFiles); setNotice('Semester plan selected. Continue to payment to activate paid access.'); await refresh()
-    } catch (e) { setError(e instanceof Error ? e.message : 'Could not save your student profile.') }
-    finally { setBusy(false) }
-  }
-
   async function submitLandlord(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); if (!supabase || !user) return
     if (!files.selfie || !files.idFront || !files.idBack || !files.ownership) { setError('Upload your selfie, both sides of your ID, and proof of ownership.'); return }
     const form = new FormData(event.currentTarget); setBusy(true); setError(''); setNotice('')
     try {
-      const { error: roleError } = await supabase.rpc('hostel_claim_account_role', { p_role: 'landlord' })
-      if (roleError) throw roleError
-      setClaimedRole('landlord')
       const [selfie, front, back, proof] = await Promise.all([
         upload(files.selfie, 'landlord-verification', user.uid, 'selfie'), upload(files.idFront, 'landlord-verification', user.uid, 'id-front'), upload(files.idBack, 'landlord-verification', user.uid, 'id-back'), upload(files.ownership, 'landlord-verification', user.uid, 'ownership-proof'),
       ])
