@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BookOpen, Briefcase, Building2, ExternalLink, GraduationCap, Home, Menu, MessageCircle, X } from 'lucide-react'
+import { BookOpen, Briefcase, Building2, ExternalLink, GraduationCap, Gamepad2, Home, Menu, MessageCircle, X } from 'lucide-react'
 import './StudentSideMenu.css'
 
 export default function StudentSideMenu({ active }: { active: 'home' | 'library' | 'attachment' }) {
@@ -10,6 +10,7 @@ export default function StudentSideMenu({ active }: { active: 'home' | 'library'
     { key: 'attachment', label: 'Attachment', href: '#/attachment', icon: Briefcase },
     { key: 'hostel', label: 'Hostel', href: '#/hostel', icon: Building2 },
     { key: 'chat', label: 'Chuka Chat', href: '#/chat', icon: MessageCircle },
+    { key: 'gta', label: 'Chuka GTA', href: '#/chuka-city', icon: Gamepad2 },
   ] as const
   const activeItem = items.find(item => item.key === active)
   return <div className="student-menu-wrap">
