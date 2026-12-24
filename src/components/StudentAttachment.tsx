@@ -5,6 +5,8 @@ import { supabase } from '../lib/supabase'
 import './StudentAttachment.css'
 
 type Log = { id: string; week: number; log_date: string; hours: number; work: string }
+const counties = ["Baringo","Bomet","Bungoma","Busia","Elgeyo-Marakwet","Embu","Garissa","Homa Bay","Isiolo","Kajiado","Kakamega","Kericho","Kiambu","Kilifi","Kirinyaga","Kisii","Kisumu","Kitui","Kwale","Laikipia","Lamu","Machakos","Makueni","Mandera","Marsabit","Meru","Migori","Mombasa","Murang'a","Nairobi","Nakuru","Nandi","Narok","Nyamira","Nyandarua","Nyeri","Samburu","Siaya","Taita-Taveta","Tana River","Tharaka-Nithi","Trans Nzoia","Turkana","Uasin Gishu","Vihiga","Wajir","West Pokot"]
+type AttachmentPreferences = { home_county: string; preferred_counties: string[] }
 const parts = [
   ['introduction', 'Introduction and the organisation'],
   ['work', 'Work done'],
@@ -22,6 +24,8 @@ export default function StudentAttachment({ user }: { user: User }) {
   const [busy, setBusy] = useState(false)
   const [studentIdentity, setStudentIdentity] = useState<{ fullName: string; registrationNumber: string }>({ fullName: user.displayName ?? '', registrationNumber: '' })
   const [identityLoading, setIdentityLoading] = useState(true)
+  const [preferences, setPreferences] = useState<AttachmentPreferences>({ home_county: '', preferred_counties: [] })
+  const [preferencesLoading, setPreferencesLoading] = useState(true)
   useEffect(() => {
     if (!supabase) { setIdentityLoading(false); setMessage('Student records are temporarily unavailable.'); return }
     let active = true
@@ -42,6 +46,31 @@ export default function StudentAttachment({ user }: { user: User }) {
     }).finally(() => { if (active) setIdentityLoading(false) })
     return () => { active = false }
   }, [user])
+
+  useEffect(() => {
+    if (!supabase) { setPreferencesLoading(false); return }
+    let active = true
+    void supabase.from('student_attachment_preferences').select('home_county,preferred_counties').eq('student_id', user.uid).maybeSingle()
+      .then(({ data, error }) => {
+        if (!active) return
+        if (data) setPreferences({ home_county: data.home_county || '', preferred_counties: data.preferred_counties || [] })
+        if (error) setMessage('County preferences are not available yet. Please complete the database setup.')
+      }).finally(() => { if (active) setPreferencesLoading(false) })
+    return () => { active = false }
+  }, [user])
+
+  async function savePreferences() {
+    if (!supabase) return
+    if (!preferences.home_county) { setMessage('Please select your home county.'); return }
+    setBusy(true); setMessage('')
+    const { error } = await supabase.from('student_attachment_preferences').upsert({
+      student_id: user.uid, home_county: preferences.home_county,
+      preferred_counties: preferences.preferred_counties, updated_at: new Date().toISOString(),
+    }, { onConflict: 'student_id' })
+    if (error) setMessage(error.message)
+    else setMessage('Your home county and preferred attachment counties have been saved.')
+    setBusy(false)
+  }
 
   useEffect(() => {
     if (!supabase) return
@@ -95,6 +124,33 @@ export default function StudentAttachment({ user }: { user: User }) {
         <div><dt>Registration number</dt><dd>{studentIdentity.registrationNumber || 'Not found in your student profile'}</dd></div>
       </dl>}
       {!identityLoading && (!studentIdentity.fullName || !studentIdentity.registrationNumber) && <p className="attachment-identity-note">Your attachment workspace is ready, but one or more student details are missing from your account profile. Update your student profile so the correct details can appear here automatically.</p>}
+    </section>
+    <section className="attachment-panel" id="attachment-location">
+      <h2><Briefcase size={20} /> County preferences</h2>
+      <p>Choose your home county, then select every county where you would be willing to take your attachment.</p>
+      {preferencesLoading ? <p role="status">Loading your county preferences…</p> : <>
+        <label className="county-home-label">Home county
+          <select value={preferences.home_county} onChange={(event) => setPreferences((current) => ({ ...current, home_county: event.target.value }))}>
+            <option value="">Select your home county</option>
+            {counties.map((county) => <option key={county} value={county}>{county}</option>)}
+          </select>
+        </label>
+        <div className="county-preferred">
+          <strong>Preferred attachment counties</strong>
+          <small>Select as many as you like.</small>
+          <div className="county-checkbox-grid">
+            {counties.map((county) => <label key={county}>
+              <input type="checkbox" checked={preferences.preferred_counties.includes(county)} onChange={(event) => setPreferences((current) => ({
+                ...current, preferred_counties: event.target.checked
+                  ? [...current.preferred_counties, county]
+                  : current.preferred_counties.filter((item) => item !== county),
+              }))} />
+              <span>{county}</span>
+            </label>)}
+          </div>
+        </div>
+        <button type="button" disabled={busy} onClick={() => void savePreferences()}>Save county preferences</button>
+      </>}
     </section>
     <nav className="attachment-nav" aria-label="Student dashboard sections">
       {([['attachment-openings', 'Attachment openings'], ['attachment-logbook', 'Weekly logbook'], ['attachment-report', 'Attachment report']] as const).map(([id, label]) =>
