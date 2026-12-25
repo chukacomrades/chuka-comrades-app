@@ -25,9 +25,17 @@ export default function ChukaCity({ user, authChecked, onSignIn }: Props) {
   if (!user) return (
     <main className="city-game-page city-signin-page">
       <section className="city-signin-card">
-        <h1>CHUKA CITY 001</h1>
+        <a className="city-signin-back" href="#home" aria-label="Back to Chuka Comrades home">
+          <span aria-hidden="true">←</span> Back to Chuka Comrades
+        </a>
+        <div className="city-signin-emblem">
+          <img src={`${import.meta.env.BASE_URL}chukalogo.png`} alt="Chuka University crest" />
+        </div>
+        <span className="city-signin-kicker">THE LIVING CAMPUS EXPERIENCE</span>
+        <h1>CHUKA CITY <span>001</span></h1>
         <p>Sign in to your Chuka Comrades account to enter the living campus.</p>
         <GoogleSignInButton onClick={onSignIn} label="Continue with Google" />
+        <small className="city-signin-footnote">ONE CAMPUS. ONE COMMUNITY. YOUR STORY.</small>
       </section>
     </main>
   )
