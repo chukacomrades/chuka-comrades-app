@@ -23,7 +23,7 @@ declare global {
 
 type Props = { user: User | null; authChecked: boolean }
 
-export default function ChukaCity({ user, authChecked, onSignIn }: Props) {
+export default function ChukaCity({ user, authChecked }: Props) {
   const frameRef = useRef<HTMLIFrameElement>(null)
   const buttonRef = useRef<HTMLDivElement>(null)
   const sendIdentity = useCallback(() => {
