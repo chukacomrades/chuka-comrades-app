@@ -105,7 +105,7 @@ export default function App() {
   const leaveSoko = useCallback(() => { window.location.hash = '#services' }, [])
   const done = useCallback(() => setShowPreloader(false), [])
 
-  if (hash.startsWith('#/chuka-city')) return <ChukaCity user={user} authChecked={authChecked} onSignIn={signIn} />
+  if (hash.startsWith('#/chuka-city')) return <ChukaCity user={user} authChecked={authChecked} />
   if (hash.startsWith('#/hostel/landlord') && authChecked) return <Hostel user={user} landlordOnly />
   if (hash.startsWith('#/attachment') && authChecked) return <Attachment user={user} />
 
